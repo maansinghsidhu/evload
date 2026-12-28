@@ -157,20 +157,24 @@ object ExportFormatter {
         }
     }
 
+    data class ProposalData(
+        val survey: PanelSurveyInput,
+        val load: PanelLoadResult,
+        val wire: WireSizingResult,
+        val bid: EvBidResult,
+        val brandTitle: String,
+    )
+
     fun writeProposalPdf(
         outputFile: File,
-        survey: PanelSurveyInput,
-        load: PanelLoadResult,
-        wire: WireSizingResult,
-        bid: EvBidResult,
-        brandTitle: String,
+        data: ProposalData,
     ): Result<File> = runCatching {
         outputFile.parentFile?.mkdirs()
         val document = PdfDocument()
         try {
             val pageInfo = PdfDocument.PageInfo.Builder(612, 792, 1).create()
             val page = document.startPage(pageInfo)
-            drawProposalPage(page.canvas, survey, load, wire, bid, brandTitle)
+            drawProposalPage(page.canvas, data)
             document.finishPage(page)
             FileOutputStream(outputFile).use { stream ->
                 document.writeTo(stream)
@@ -183,12 +187,13 @@ object ExportFormatter {
 
     private fun drawProposalPage(
         canvas: Canvas,
-        survey: PanelSurveyInput,
-        load: PanelLoadResult,
-        wire: WireSizingResult,
-        bid: EvBidResult,
-        brandTitle: String,
+        data: ProposalData,
     ) {
+        val survey = data.survey
+        val load = data.load
+        val wire = data.wire
+        val bid = data.bid
+        val brandTitle = data.brandTitle
         val titlePaint = Paint().apply {
             color = Color.rgb(12, 23, 19)
             textSize = 20f

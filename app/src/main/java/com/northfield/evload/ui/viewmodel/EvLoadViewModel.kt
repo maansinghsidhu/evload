@@ -333,11 +333,13 @@ class EvLoadViewModel @JvmOverloads constructor(
             val outFile = File(context.cacheDir, "exports/evload_${state.currentSurvey.id}.pdf")
             val result = ExportFormatter.writeProposalPdf(
                 outputFile = outFile,
-                survey = state.currentSurvey,
-                load = state.loadResult,
-                wire = state.wireResult,
-                bid = state.bidResult,
-                brandTitle = brandTitle,
+                data = ExportFormatter.ProposalData(
+                    survey = state.currentSurvey,
+                    load = state.loadResult,
+                    wire = state.wireResult,
+                    bid = state.bidResult,
+                    brandTitle = brandTitle,
+                ),
             )
             result.onSuccess { file ->
                 transientFlow.update {
