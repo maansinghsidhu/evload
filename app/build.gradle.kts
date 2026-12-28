@@ -143,6 +143,7 @@ spotless {
         ktlint("1.3.1").editorConfigOverride(
             mapOf(
                 "ktlint_code_style" to "android_studio",
+                "max_line_length" to "120",
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
             ),
@@ -151,7 +152,10 @@ spotless {
     kotlinGradle {
         target("*.gradle.kts")
         ktlint("1.3.1").editorConfigOverride(
-            mapOf("ktlint_code_style" to "android_studio"),
+            mapOf(
+                "ktlint_code_style" to "android_studio",
+                "max_line_length" to "120",
+            ),
         )
     }
 }
