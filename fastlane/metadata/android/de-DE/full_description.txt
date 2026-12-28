@@ -1,0 +1,18 @@
+EVLoad wurde für Elektroinstallateure, EVSE-Installateure und Prüfer entwickelt, die präzise Lastberechnungen für Unterverteiler und kundenfertige Angebote direkt vor Ort am Verteiler benötigen.
+
+• INTERAKTIVER 100A–400A KAPAZITÄTSMESSER
+Überwachen Sie die berechnete Gesamtlast im Vergleich zur 80%-Dauerlastgrenze mit einer Live-Zeigeranzeige. Schalten Sie 240V-Herde, Trockner, Warmwasserbereiter und NEC 625.42 EVEMS Lastmanagement mit einem Tippen um, um sofortige Bestätigungs- oder Erweiterungsergebnisse zu sehen.
+
+• NEC 220.82 & NEC 220.87 LASTENGINE
+Berechnen Sie 100% der ersten 10 kVA plus 40% der restlichen Alltags-, Geräte- und Flächenlasten zusammen mit 100% der größten HVAC- oder Heizlast und 125% EVSE-Dauerlastbemessung (16A bis 80A) oder wechseln Sie zur NEC 220.87 12-Monats-Spitzenlast des Versorgers.
+
+• KABEL-, SCHUTZSCHALTER- & SPANNUNGSFALL-BEMESSUNG
+Bestimmen Sie den erforderlichen 2-poligen OCPD-Schutzschalter, Kupfer- oder Aluminium-AWG-Leiter im EMT-Rohr, PVC Sch 80 und NM-B Kabel (unter Beachtung der NEC 334.80 60°C-Regeln), NEC 250.122 Schutzleiter und automatische Querschnittsvergrößerung zur Einhaltung des Spannungsfalls von max. 3%.
+
+• DETAILLIERTES ANGEBOT & ANGEBOTSMATRIX
+Vergleichen Sie festverdrahtete EVSE-, NEMA 14-50 + FI-Schutzschalter- und EVEMS-gesteuerte Optionen nebeneinander mit anpassbaren Arbeitsstunden, Stundensätzen, Materialaufschlägen und behördlichen Genehmigungsgebühren.
+
+• PRO-FELDWERKZEUGE
+Schalten Sie die Gemini 2.5 Flash CameraX Schaltschrank- und Rechnungsfotoanalyse, kundenspezifische Hausbesitzer- und Behörden-PDF-Angebots Pakete, unbegrenzte Standorterfassungen und die optionale Google Cloud-Synchronisation frei.
+
+Funktioniert zu 100% offline ohne Werbung und ohne Registrierungszwang.

@@ -1,0 +1,18 @@
+EVLoad dibuat untuk kontraktor listrik, installer EVSE, daninspektur yang membutuhkan kalkulasi beban panel-servis hunian yang cepat dan akurat serta bid siap-pemilik rumah langsung di panel.
+
+• METER KAPASITAS INTERAKTIF 100A–400A
+Pantau total permintaan terhitung terhadap ambang batas tugas kontinu 80% dengan jarum pengukur langsung. Nyalakan kompor listrik 240V, pengering, pemanas air, dan manajemen beban EVEMS NEC 625.42 dalam satu ketukan untuk melihat hasil lulus/peningkatan instan.
+
+• MESIN BEBAN NEC 220.82 &amp; NEC 220.87
+Hitung 100% dari 10 kVA pertama ditambah 40% dari beban umum, alat, dan luas lantai tersisa beserta 100% dari beban HVAC atau pemanas terbesar dan ukuran EVSE kontinu 125% (16A hingga 80A), atau beralih ke permintaan puncak utilitas 12 bulan NEC 220.87 kW.
+
+• PENENTU UKURAN KABEL, PEMUTUS &amp; SUSUT TEGANGAN
+Tentukan ukuran pemutus OCPD 2-pole yang diperlukan, konduktor AWG tembaga atau aluminium di atas konduit EMT, PVC Schedule 80, dan kabel NM-B (mematuhi aturan 60°C NEC 334.80), ground peralatan NEC 250.122, dan peningkatan ukuran otomatis untuk menjaga susut tegangan pada atau di bawah 3%.
+
+• BID RINCI &amp; MATRIKS PENAWARAN
+Bandingkan opsi EVSE Hardwired, NEMA 14-50 + GFCI, dan dikelola EVEMS secara berdampingan dengan jam kerja, tarif per jam, markup material, dan biaya izin AHJ yang dapat disesuaikan.
+
+• ALAT LAPANGAN PRO
+Buka kunci pemindaian foto panel/tagihan CameraX Gemini 2.5 Flash, paket PDF proposal pemilik rumah &amp; izin AHJ AHJ, survei situs tak terbatas, dan sinkronisasi survei cloud Google opsional.
+
+Bekerja 100% secara offline tanpa iklan dan tanpa dinding pendaftaran wajib.

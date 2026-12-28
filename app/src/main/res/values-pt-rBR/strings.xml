@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; Bid de EV</string>
+    <string name="widget_name">Medidor de Painel EVLoad</string>
+    <string name="widget_description">Mostra a carga mais recente do painel de serviço e margem de EV</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">Verificação NEC 220.82</string>
+    <string name="shortcut_bid_short">Novo Bid EV</string>
+    <string name="shortcut_bid_long">Novo Bid EV</string>
+
+    <string name="mode_load_calc">Cálculo de Carga</string>
+    <string name="mode_wire_drop">Cabo &amp; Queda</string>
+    <string name="mode_ev_bid">Bid de EV</string>
+
+    <string name="cd_camera_scan">Abrir scanner de painel CameraX</string>
+    <string name="cd_saved_surveys">Abrir vistorias salvas</string>
+    <string name="cd_settings">Abrir configurações</string>
+    <string name="cd_close">Fechar</string>
+    <string name="cd_delete_survey">Excluir vistoria</string>
+    <string name="cd_decrement">Diminuir valor</string>
+    <string name="cd_increment">Aumentar valor</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRÁTIS</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">CALCULADO</string>
+    <string name="gauge_headroom_label">MARGEM</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% CONT</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">Barramento de Serviço</string>
+    <string name="gauge_shed_switches_label">Alternância Rápida 240V &amp; EVEMS</string>
+    <string name="toggle_range">Fogão</string>
+    <string name="toggle_dryer">Secadora</string>
+    <string name="toggle_water">Água</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC APROVADO</string>
+    <string name="status_evems_needed">EVEMS NECESSÁRIO</string>
+    <string name="status_upgrade_needed">ATUALIZAR PAINEL</string>
+
+    <string name="section_site_survey">Vistoria de Local &amp; Método</string>
+    <string name="field_project_name">Nome do Projeto</string>
+    <string name="field_site_address">Endereço do Local</string>
+    <string name="method_nec_220_82">Opcional NEC 220.82</string>
+    <string name="method_nec_220_87">Pico kW NEC 220.87</string>
+    <string name="field_home_sqft">Área Climatizada (sq ft)</string>
+    <string name="field_small_appliance">Circuitos de Eletrodomésticos Pequenos (1500 VA)</string>
+    <string name="field_peak_kw">Demanda Pico Concessionária 12 Meses (kW)</string>
+    <string name="field_hvac_cooling">Carga de Ar Condicionado (VA)</string>
+    <string name="field_electric_heat">Aquecimento Elétrico / Bomba de Calor (VA)</string>
+    <string name="section_240v_loads">Eletrodomésticos 240V Residenciais</string>
+    <string name="switch_laundry">Circuito de Lavanderia (1.500 VA)</string>
+    <string name="switch_electric_range">Fogão Elétrico (12.000 VA)</string>
+    <string name="switch_electric_dryer">Secadora Elétrica (5.000 VA)</string>
+    <string name="switch_water_heater">Aquecedor de Água Elétrico (4.500 VA)</string>
+    <string name="switch_pool_spa">Equipamento de Piscina / Spa (6.000 VA)</string>
+    <string name="switch_evems_load_mgmt">Gerenciamento de Carga EVEMS NEC 625.42</string>
+    <string name="evems_subtitle">Desliga o EVSE durante o pico de demanda da residência</string>
+
+    <string name="section_evse_charger">Saída Contínua EVSE</string>
+    <string name="section_nec_breakdown">Detalhamento de Carga NEC</string>
+    <string name="row_general_subtotal">Subtotal Geral &amp; Eletrodomésticos</string>
+    <string name="row_general_demand" formatted="false">Primeiros 10kVA @ 100%% + Restante @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">Maior HVAC / Aquecimento @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">Demanda Contínua EVSE (125%%)</string>
+    <string name="row_total_calculated">Demanda Total Calculada</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">Salvar Vistoria</string>
+    <string name="action_new_survey">Nova Vistoria</string>
+
+    <string name="section_conductor_spec">Circuito EVSE &amp; Queda de Tensão</string>
+    <string name="label_conductor_material">Material do Condutor</string>
+    <string name="material_copper">Cobre</string>
+    <string name="material_aluminum">Alumínio</string>
+    <string name="label_wiring_method">Eletroduto / Método de Fiação</string>
+    <string name="method_emt">Eletroduto EMT</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">Cabo NM-B</string>
+    <string name="field_run_feet">Trecho do Circuito de Ida (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">Aumentar calibre do cabo para &lt;= 3%% de queda de tensão</string>
+    <string name="spec_breaker_label">Disjuntor OCPD Obrigatório</string>
+    <string name="spec_breaker_value">%1$dA 2 Polos</string>
+    <string name="spec_wire_label">Condutor Selecionado</string>
+    <string name="spec_ground_label">Aterramento de Equipamentos (NEC 250.122)</string>
+    <string name="spec_raceway_label">Eletroduto / Cabo</string>
+    <string name="spec_vdrop_label">Queda de Tensão @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% OK</string>
+    <string name="badge_vd_high" formatted="false">ACIMA DE 3%% DE QUEDA</string>
+    <string name="badge_upsized">CALIBRE AUMENTADO PELA QUEDA</string>
+
+    <string name="section_bid_inputs">Entradas de Mão de Obra, Margem &amp; Licença</string>
+    <string name="field_labor_hours">Mão de Obra de Instalação (hrs)</string>
+    <string name="field_hourly_rate">Taxa Horária de Mão de Obra ($)</string>
+    <string name="field_permit_fee">Taxa de Licença AHJ ($)</string>
+    <string name="field_markup_pct" formatted="false">Margem de Materiais (%%)</string>
+    <string name="switch_panel_heavy_up">Incluir Orçamento para Atualização de Serviço</string>
+
+    <string name="section_quote_matrix">Matriz de Cotação de Instalação</string>
+    <string name="quote_hardwired">EVSE Conectado Fixo</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">Gerenciado por EVEMS</string>
+    <string name="badge_recommended">RECOMENDADO</string>
+
+    <string name="section_itemized_bid">Proposta Detalhada de Instalação EV</string>
+    <string name="bid_item_wire_raceway">Cabo &amp; Eletroduto</string>
+    <string name="bid_item_breaker_hardware">Disjuntor &amp; Ferragens</string>
+    <string name="bid_item_evems_hardware">Controlador de Carga EVEMS</string>
+    <string name="bid_item_panel_upgrade">Atualização de Serviço</string>
+    <string name="bid_item_labor">Mão de Obra de Instalação</string>
+    <string name="bid_item_permit">Licença &amp; Inspeção</string>
+    <string name="bid_item_markup">Manuseio de Materiais</string>
+    <string name="bid_total_label">Total Estimado da Proposta</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">Compartilhar &amp; Exportar Pacote</string>
+    <string name="action_cloud_sync">Sincronizar Vistoria</string>
+
+    <string name="camera_hud_title">Scanner de Painel &amp; Fatura CameraX</string>
+    <string name="camera_hud_subtitle">Aponte para o diretório de um painel de disjuntores aberto ou importe uma fatura de pico de demanda para extração com Gemini 2.5 Flash.</string>
+    <string name="camera_reticle_label">ALINHAR DISJUNTOR PRINCIPAL &amp; DIRETÓRIO</string>
+    <string name="action_grant_camera">Ativar Câmera</string>
+    <string name="action_capture_analyze">Capturar &amp; Analisar</string>
+    <string name="action_import_bill_photo">Importar Foto</string>
+    <string name="action_sample_ai_scan">Executar Varredura de Painel de Amostra</string>
+    <string name="camera_analyzing">Analisando painel com Gemini 2.5 Flash…</string>
+
+    <string name="paywall_title">Desbloquear EVLoad Pro</string>
+    <string name="paywall_subtitle">Criado para eletricistas de EVSE &amp; estimadores de campo.</string>
+    <string name="paywall_feat_ai">Scanner de painel &amp; fatura Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Proposta personalizada para proprietário &amp; PDF NEC AHJ</string>
+    <string name="paywall_feat_sync">Sincronização em nuvem de vistorias multidispositivos</string>
+    <string name="paywall_feat_unlimited">Vistorias de local salvas ilimitadas &amp; margens personalizadas</string>
+    <string name="plan_yearly_title">Pro Anual</string>
+    <string name="plan_yearly_badge">MELHOR VALOR</string>
+    <string name="plan_monthly_title">Pro Mensal</string>
+    <string name="plan_lifetime_title">Desbloqueio Vitalício</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+
+    <string name="settings_title">Configurações de Campo &amp; Sincronização</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_pro_preview">Modo Pré-visualização Pro (QA / Teste Offline)</string>
+    <string name="settings_pro_preview_desc">Pré-visualize todos os recursos Pro offline sem o Faturamento do Google Play</string>
+    <string name="settings_cloud_section">Sincronização em Nuvem &amp; Conta</string>
+    <string name="settings_signed_in_as">Conectado: %1$s</string>
+    <string name="settings_offline_local">Modo local offline (login opcional)</string>
+    <string name="action_google_sign_in">Entrar com o Google</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_privacy_policy">Política de Privacidade</string>
+
+    <string name="saved_surveys_title">Vistorias de Painel Salvas</string>
+    <string name="saved_surveys_empty">Nenhuma vistoria salva ainda. Toque em Salvar Vistoria na bancada.</string>
+    <string name="free_limit_banner">O plano gratuito armazena 1 vistoria ativa localmente. O Pro desbloqueia vistorias ilimitadas.</string>
+
+    <string name="export_sheet_title">Exportação de Licença &amp; Cotação</string>
+    <string name="action_share_text">Compartilhar Resumo de Licença</string>
+    <string name="action_share_csv">Compartilhar Detalhamento CSV</string>
+    <string name="action_generate_pdf">Exportar PDF Personalizado (Pro)</string>
+    <string name="action_copy_json">Copiar JSON da Vistoria</string>
+    <string name="field_import_json">Colar JSON da Vistoria para Importar</string>
+    <string name="action_import_json">Importar JSON</string>
+    <string name="copied_to_clipboard">Copiado para a área de transferência</string>
+</resources>

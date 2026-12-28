@@ -1,0 +1,18 @@
+EVLoad está diseñado para contratistas eléctricos, instaladores de EVSE e inspectores que necesitan cálculos precisos de carga en paneles de servicio residencial y cotizaciones listas para el propietario directamente en el panel.
+
+• MEDIDOR INTERACTIVO DE CAPACIDAD 100A–400A
+Monitoree la demanda total calculada frente al umbral de servicio continuo del 80% con una aguja de indicador en vivo. Active cocinas de 240V, secadoras, calentadores de agua y gestión de carga EVEMS NEC 625.42 en un toque para ver resultados inmediatos de aprobación o actualización.
+
+• MOTOR DE CARGA NEC 220.82 y NEC 220.87
+Calcule el 100% de los primeros 10 kVA más el 40% de las cargas generales, de electrodomésticos y de área restantes, junto con el 100% de la carga de HVAC o calefacción más grande y el dimensionamiento continuo de EVSE al 125% (16A a 80A), o cambie a la demanda pico de servicios de 12 meses NEC 220.87.
+
+• DIMENSIONADOR DE CABLES, DISYUNTORES Y CAÍDA DE TENSIÓN
+Determine el disyuntor OCPD de 2 polos requerido, conductores AWG de cobre o aluminio en conducto EMT, PVC Schedule 80 y cable NM-B (respetando las reglas NEC 334.80 de 60°C), tierras de equipos NEC 250.122 y aumento automático de calibre para mantener la caída de tensión en o por debajo del 3%.
+
+• COTIZACIÓN DESGLOSADA Y MATRIZ DE OPCIONES
+Compare opciones de EVSE cableado fijo, NEMA 14-50 + GFCI y gestionado por EVEMS lado a lado con horas de mano de obra personalizables, tarifas por hora, margen de materiales y tarifas de permisos AHJ.
+
+• HERRAMIENTAS DE CAMPO PRO
+Desbloquee el análisis fotográfico de paneles y facturas con CameraX y Gemini 2.5 Flash, paquetes PDF personalizados para propietarios y AHJ, inspecciones de sitio ilimitadas y sincronización opcional en la nube de Google.
+
+Funciona 100% sin conexión, sin anuncios y sin registro obligatorio.

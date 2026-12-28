@@ -1,0 +1,1 @@
+Primo rilascio di EVLoad per elettricisti professionisti e installatori EVSE con calcoli dei carichi NEC 220.82/220.87, dimensionamento cavi e scanner AI Gemini.

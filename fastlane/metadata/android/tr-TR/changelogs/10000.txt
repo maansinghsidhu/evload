@@ -1,0 +1,6 @@
+EVLoad\'un ilk 1.0.0 sürümü:
+- %80 sürekli çalışma ibreli interaktif 100A/150A/200A/400A servis panosu kapasite ölçer
+- NEC 220.82, NEC 220.87 &amp; NEC 625.42 EVEMS yük hesaplayıcı
+- Bakır/alüminyum EVSE kablo, sigorta &amp; gerilim düşümü boyutlandırıcısı
+- Kalem kalem EV montaj teklifi &amp; 3 seçenekli teklif matrisi
+- Pro CameraX + Gemini 2.5 Flash pano/fatura ayrıştırıcı, markalı PDF dışa aktarma &amp; bulut eşitleme

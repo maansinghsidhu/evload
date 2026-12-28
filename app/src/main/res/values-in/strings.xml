@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; Bid EV</string>
+    <string name="widget_name">Panel Gauge EVLoad</string>
+    <string name="widget_description">Menampilkan beban panel servis EV terbaru dan headroom</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">Pemeriksaan NEC 220.82</string>
+    <string name="shortcut_bid_short">Bid EV Baru</string>
+    <string name="shortcut_bid_long">Bid EV Baru</string>
+
+    <string name="mode_load_calc">Kalkulator Beban</string>
+    <string name="mode_wire_drop">Kabel &amp; Drop</string>
+    <string name="mode_ev_bid">Bid EV</string>
+
+    <string name="cd_camera_scan">Buka pemindai panel CameraX</string>
+    <string name="cd_saved_surveys">Buka survei tersimpan</string>
+    <string name="cd_settings">Buka pengaturan</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_delete_survey">Hapus survei</string>
+    <string name="cd_decrement">Kurangi nilai</string>
+    <string name="cd_increment">Tambah nilai</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATIS</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">TERHITUNG</string>
+    <string name="gauge_headroom_label">HEADROOM</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% KONT</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">Bus Servis</string>
+    <string name="gauge_shed_switches_label">Tombol Cepat 240V &amp; EVEMS</string>
+    <string name="toggle_range">Kompor</string>
+    <string name="toggle_dryer">Pengering</string>
+    <string name="toggle_water">Air</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC LULUS</string>
+    <string name="status_evems_needed">EVEMS DIPERLUKAN</string>
+    <string name="status_upgrade_needed">TINGKATKAN PANEL</string>
+
+    <string name="section_site_survey">Survei Situs &amp; Metode Kalkulasi</string>
+    <string name="field_project_name">Nama Proyek</string>
+    <string name="field_site_address">Alamat Situs</string>
+    <string name="method_nec_220_82">Opsi NEC 220.82</string>
+    <string name="method_nec_220_87">Puncak kW NEC 220.87</string>
+    <string name="field_home_sqft">Area Terkondisi (sq ft)</string>
+    <string name="field_small_appliance">Sirkuit Alat Kecil (1500 VA)</string>
+    <string name="field_peak_kw">Permintaan Puncak Utilitas 12 Bulan (kW)</string>
+    <string name="field_hvac_cooling">Beban Pendingin A/C (VA)</string>
+    <string name="field_electric_heat">Pemanas Listrik / Heat Pump (VA)</string>
+    <string name="section_240v_loads">Peralatan Rumah 240V</string>
+    <string name="switch_laundry">Sirkuit Laundry (1.500 VA)</string>
+    <string name="switch_electric_range">Kompor Listrik (12.000 VA)</string>
+    <string name="switch_electric_dryer">Pengering Listrik (5.000 VA)</string>
+    <string name="switch_water_heater">Pemanas Air Listrik (4.500 VA)</string>
+    <string name="switch_pool_spa">Peralatan Kolam / Spa (6.000 VA)</string>
+    <string name="switch_evems_load_mgmt">Manajemen Beban NEC 625.42 EVEMS</string>
+    <string name="evems_subtitle">Melepaskan EVSE saat permintaan puncak rumah</string>
+
+    <string name="section_evse_charger">Output Kontinu EVSE</string>
+    <string name="section_nec_breakdown">Rincian Beban NEC</string>
+    <string name="row_general_subtotal">Subtotal Umum &amp; Alat</string>
+    <string name="row_general_demand" formatted="false">10kVA Pertama @ 100%% + Sisa @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">HVAC / Pemanas Terbesar @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">Permintaan Kontinu EVSE (125%%)</string>
+    <string name="row_total_calculated">Total Permintaan Terhitung</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">Simpan Survei</string>
+    <string name="action_new_survey">Survei Baru</string>
+
+    <string name="section_conductor_spec">Sirkuit EVSE &amp; Susut Tegangan</string>
+    <string name="label_conductor_material">Bahan Konduktor</string>
+    <string name="material_copper">Tembaga (Copper)</string>
+    <string name="material_aluminum">Aluminium</string>
+    <string name="label_wiring_method">Metode Jalur / Kabel</string>
+    <string name="method_emt">Konduit EMT</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">Kabel NM-B</string>
+    <string name="field_run_feet">Panjang Sirkuit Satu Arah (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">Perbesar kabel otomatis untuk susut tegangan &lt;= 3%%</string>
+    <string name="spec_breaker_label">Pemutus OCPD Diperlukan</string>
+    <string name="spec_breaker_value">%1$dA 2-Pole</string>
+    <string name="spec_wire_label">Konduktor Terpilih</string>
+    <string name="spec_ground_label">Ground Peralatan (NEC 250.122)</string>
+    <string name="spec_raceway_label">Konduit / Kabel</string>
+    <string name="spec_vdrop_label">Susut Tegangan @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% OK</string>
+    <string name="badge_vd_high" formatted="false">DI ATAS 3%% DROP</string>
+    <string name="badge_upsized">DIPERBESAR UNTUK DROP</string>
+
+    <string name="section_bid_inputs">Input Tenaga Kerja, Markup &amp; Izin</string>
+    <string name="field_labor_hours">Tenaga Kerja Pasang (jam)</string>
+    <string name="field_hourly_rate">Tarif Per Jam ($)</string>
+    <string name="field_permit_fee">Biaya Izin AHJ ($)</string>
+    <string name="field_markup_pct" formatted="false">Markup Material (%%)</string>
+    <string name="switch_panel_heavy_up">Sertakan Tunjangan Peningkatan Servis</string>
+
+    <string name="section_quote_matrix">Matriks Penawaran Pasang</string>
+    <string name="quote_hardwired">EVSE Hardwired</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">Dikelola EVEMS</string>
+    <string name="badge_recommended">DIREKOMENDASIKAN</string>
+
+    <string name="section_itemized_bid">Bid Pemasangan EV Rinci</string>
+    <string name="bid_item_wire_raceway">Kabel &amp; Jalur</string>
+    <string name="bid_item_breaker_hardware">Pemutus &amp; Perangkat Keras</string>
+    <string name="bid_item_evems_hardware">Kontroler Beban EVEMS</string>
+    <string name="bid_item_panel_upgrade">Peningkatan Servis</string>
+    <string name="bid_item_labor">Tenaga Kerja Pemasangan</string>
+    <string name="bid_item_permit">Izin &amp; Inspeksi</string>
+    <string name="bid_item_markup">Penanganan Material</string>
+    <string name="bid_total_label">Total Estimasi Bid</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">Bagikan &amp; Ekspor Paket</string>
+    <string name="action_cloud_sync">Sinkronkan Survei</string>
+
+    <string name="camera_hud_title">Pemindai Panel &amp; Tagihan CameraX</string>
+    <string name="camera_hud_subtitle">Arahkan ke direktori panel pemutus terbuka atau impor tagihan permintaan utilitas untuk ekstraksi Gemini 2.5 Flash.</string>
+    <string name="camera_reticle_label">SEJAJARKAN PEMUTUS UTAMA &amp; DIREKTORI</string>
+    <string name="action_grant_camera">Aktifkan Kamera</string>
+    <string name="action_capture_analyze">Tangkap &amp; Analisis</string>
+    <string name="action_import_bill_photo">Impor Foto</string>
+    <string name="action_sample_ai_scan">Jalankan Pindai Panel Sampel</string>
+    <string name="camera_analyzing">Menganalisis panel dengan Gemini 2.5 Flash…</string>
+
+    <string name="paywall_title">Buka Kunci EVLoad Pro</string>
+    <string name="paywall_subtitle">Dibangun untuk teknisi listrik EVSE berlisensi &amp; estimator lapangan.</string>
+    <string name="paywall_feat_ai">Pemindai panel &amp; tagihan utilitas Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Proposal pemilik rumah bermerek &amp; PDF NEC AHJ</string>
+    <string name="paywall_feat_sync">Sinkronisasi survei cloud multi-perangkat</string>
+    <string name="paywall_feat_unlimited">Survei situs tersimpan tak terbatas &amp; markup kustom</string>
+    <string name="plan_yearly_title">Pro Tahunan</string>
+    <string name="plan_yearly_badge">NILAI TERBAIK</string>
+    <string name="plan_monthly_title">Pro Bulanan</string>
+    <string name="plan_lifetime_title">Buka Kunci Seumur Hidup</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+
+    <string name="settings_title">Pengaturan Lapangan &amp; Sinkronisasi</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_pro_preview">Mode Pratinjau Pro (QA / Tes Offline)</string>
+    <string name="settings_pro_preview_desc">Pratinjau semua fitur Pro secara offline tanpa Play Billing</string>
+    <string name="settings_cloud_section">Sinkronisasi Cloud &amp; Akun</string>
+    <string name="settings_signed_in_as">Masuk sebagai: %1$s</string>
+    <string name="settings_offline_local">Mode lokal offline (masuk opsional)</string>
+    <string name="action_google_sign_in">Masuk dengan Google</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="saved_surveys_title">Survei Panel Tersimpan</string>
+    <string name="saved_surveys_empty">Belum ada survei tersimpan. Ketuk Simpan Survei di workbench.</string>
+    <string name="free_limit_banner">Tingkat gratis menyimpan 1 survei aktif secara lokal. Pro membuka survei tak terbatas.</string>
+
+    <string name="export_sheet_title">Ekspor Izin &amp; Bid</string>
+    <string name="action_share_text">Bagikan Ringkasan Izin</string>
+    <string name="action_share_csv">Bagikan Rincian CSV</string>
+    <string name="action_generate_pdf">Ekspor PDF Bermerek (Pro)</string>
+    <string name="action_copy_json">Salin JSON Survei</string>
+    <string name="field_import_json">Tempel JSON Survei untuk Diimpor</string>
+    <string name="action_import_json">Impor JSON</string>
+    <string name="copied_to_clipboard">Disalin ke papan klip</string>
+</resources>

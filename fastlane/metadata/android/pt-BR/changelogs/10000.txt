@@ -1,0 +1,6 @@
+Versão inicial 1.0.0 do EVLoad:
+- Medidor interativo de capacidade do painel de serviço de 100A/150A/200A/400A com ponteiro de serviço contínuo de 80%
+- Calculadora de carga NEC 220.82, NEC 220.87 e EVEMS NEC 625.42
+- Dimensionador de cabos EVSE de cobre/alumínio, disjuntores e queda de tensão
+- Proposta detalhada de instalação de EV e matriz de 3 opções
+- Analisador Pro CameraX + Gemini 2.5 Flash para painéis e faturas, exportação em PDF e sincronização em nuvem
