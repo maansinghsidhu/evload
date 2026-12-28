@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 ve EV Teklifi</string>
+    <string name="widget_name">EVLoad Pano Göstergesi</string>
+    <string name="widget_description">En son EV servis panosu yükünü ve boşluk payını gösterir</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 Kontrolü</string>
+    <string name="shortcut_bid_short">Yeni EV Teklifi</string>
+    <string name="shortcut_bid_long">Yeni EV Teklifi</string>
+
+    <string name="mode_load_calc">Yük Hesabı</string>
+    <string name="mode_wire_drop">Kablo &amp; Düşüm</string>
+    <string name="mode_ev_bid">EV Teklifi</string>
+
+    <string name="cd_camera_scan">CameraX pano tarayıcısını aç</string>
+    <string name="cd_saved_surveys">Kaydedilen anketleri aç</string>
+    <string name="cd_settings">Ayarları aç</string>
+    <string name="cd_close">Kapat</string>
+    <string name="cd_delete_survey">Anketi sil</string>
+    <string name="cd_decrement">Değeri azalt</string>
+    <string name="cd_increment">Değeri artır</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">ÜCRETSİZ</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">HESAPLANAN</string>
+    <string name="gauge_headroom_label">BOŞLUK PAYI</string>
+    <string name="gauge_limit_80_label" formatted="false">%%80 SÜREKLİ</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">Servis Barı</string>
+    <string name="gauge_shed_switches_label">Hızlı 240V &amp; EVEMS Anahtarları</string>
+    <string name="toggle_range">Ocak</string>
+    <string name="toggle_dryer">Kurutucu</string>
+    <string name="toggle_water">Su</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC GEÇTİ</string>
+    <string name="status_evems_needed">EVEMS GEREKLİ</string>
+    <string name="status_upgrade_needed">PANOYU YÜKSELT</string>
+
+    <string name="section_site_survey">Saha &amp; Hesaplama Yöntemi</string>
+    <string name="field_project_name">Proje Adı</string>
+    <string name="field_site_address">Saha Adresi</string>
+    <string name="method_nec_220_82">NEC 220.82 İsteğe Bağlı</string>
+    <string name="method_nec_220_87">NEC 220.87 Pik kW</string>
+    <string name="field_home_sqft">Koşullandırılmış Alan (sq ft)</string>
+    <string name="field_small_appliance">Küçük Cihaz Devreleri (1500 VA)</string>
+    <string name="field_peak_kw">12 Aylık Pik Şebeke Talebi (kW)</string>
+    <string name="field_hvac_cooling">Klima Soğutma Yükü (VA)</string>
+    <string name="field_electric_heat">Elektrikli Isıtıcı / Isı Pompası (VA)</string>
+    <string name="section_240v_loads">Konut 240V Cihazları</string>
+    <string name="switch_laundry">Çamaşır Devresi (1.500 VA)</string>
+    <string name="switch_electric_range">Elektrikli Ocak (12.000 VA)</string>
+    <string name="switch_electric_dryer">Elektrikli Kurutucu (5.000 VA)</string>
+    <string name="switch_water_heater">Elektrikli Su Isıtıcısı (4.500 VA)</string>
+    <string name="switch_pool_spa">Havuz / Spa Ekipmanı (6.000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS Yük Yönetimi</string>
+    <string name="evems_subtitle">Ev genelindeki pik talepte EVSE\'yi kapatır</string>
+
+    <string name="section_evse_charger">EVSE Sürekli Çıkışı</string>
+    <string name="section_nec_breakdown">NEC Yük Dağılımı</string>
+    <string name="row_general_subtotal">Genel &amp; Cihaz Ara Toplamı</string>
+    <string name="row_general_demand" formatted="false">İlk 10kVA @ %%100 + Kalan @ %%40</string>
+    <string name="row_hvac_largest" formatted="false">En Büyük HVAC / Isıtma @ %%100</string>
+    <string name="row_evse_demand" formatted="false">EVSE Sürekli Talebi (%%125)</string>
+    <string name="row_total_calculated">Toplam Hesaplanan Talep</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">Anketi Kaydet</string>
+    <string name="action_new_survey">Yeni Anket</string>
+
+    <string name="section_conductor_spec">EVSE Devresi &amp; Gerilim Düşümü</string>
+    <string name="label_conductor_material">İletken Malzemesi</string>
+    <string name="material_copper">Bakır (Copper)</string>
+    <string name="material_aluminum">Alüminyum</string>
+    <string name="label_wiring_method">Kanal / Kablolama Yöntemi</string>
+    <string name="method_emt">EMT Boru</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">NM-B Kablo</string>
+    <string name="field_run_feet">Tek Yönlü Devre Uzunluğu (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">&lt;= %%3 gerilim düşümü için kabloyu otomatik büyüt</string>
+    <string name="spec_breaker_label">Gerekli OCPD Kesici</string>
+    <string name="spec_breaker_value">%1$dA 2-Kutuplu</string>
+    <string name="spec_wire_label">Seçilen İletken</string>
+    <string name="spec_ground_label">Ekipman Topraklaması (NEC 250.122)</string>
+    <string name="spec_raceway_label">Kanal / Kablo</string>
+    <string name="spec_vdrop_label">Gerilim Düşümü @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC %%3 TAMAM</string>
+    <string name="badge_vd_high" formatted="false">%%3 ÜZERİ DÜŞÜM</string>
+    <string name="badge_upsized">DÜŞÜM İÇİN BÜYÜTÜLDÜ</string>
+
+    <string name="section_bid_inputs">İşçilik, Kâr &amp; Ruhsat Girdileri</string>
+    <string name="field_labor_hours">Montaj İşçiliği (saat)</string>
+    <string name="field_hourly_rate">Saatlik İşçilik Ücreti ($)</string>
+    <string name="field_permit_fee">AHJ Ruhsat Ücreti ($)</string>
+    <string name="field_markup_pct" formatted="false">Malzeme Kârı (%%)</string>
+    <string name="switch_panel_heavy_up">Servis Yükseltme Payını Dahil Et</string>
+
+    <string name="section_quote_matrix">Montaj Teklif Matrisi</string>
+    <string name="quote_hardwired">Sabit Bağlantılı EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">EVEMS Yönetimli</string>
+    <string name="badge_recommended">ÖNERİLEN</string>
+
+    <string name="section_itemized_bid">Kalem Kalem EV Montaj Teklifi</string>
+    <string name="bid_item_wire_raceway">Kablo &amp; Kanal</string>
+    <string name="bid_item_breaker_hardware">Kesici &amp; Donanım</string>
+    <string name="bid_item_evems_hardware">EVEMS Yük Kontrolörü</string>
+    <string name="bid_item_panel_upgrade">Servis Yükseltmesi</string>
+    <string name="bid_item_labor">Montaj İşçiliği</string>
+    <string name="bid_item_permit">Ruhsat &amp; Denetim</string>
+    <string name="bid_item_markup">Malzeme Yönetimi</string>
+    <string name="bid_total_label">Tahmini Teklif Toplamı</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">Paylaş &amp; Paketi Dışarı Aktar</string>
+    <string name="action_cloud_sync">Anketi Eşitle</string>
+
+    <string name="camera_hud_title">CameraX Pano &amp; Fatura Tarayıcı</string>
+    <string name="camera_hud_subtitle">Gemini 2.5 Flash ile ayıklama için açık bir sigorta kutusu panosu dizinine veya şebeke pik talep faturasına tutun.</string>
+    <string name="camera_reticle_label">ANA KESİCİYİ &amp; DİZİNİ HİZALAYIN</string>
+    <string name="action_grant_camera">Kamerayı Etkinleştir</string>
+    <string name="action_capture_analyze">Yakala &amp; Analiz Et</string>
+    <string name="action_import_bill_photo">Fotoğraf İçe Aktar</string>
+    <string name="action_sample_ai_scan">Örnek Pano Taraması Çalıştır</string>
+    <string name="camera_analyzing">Gemini 2.5 Flash ile pano analiz ediliyor…</string>
+
+    <string name="paywall_title">EVLoad Pro\'nun Kilidini Açın</string>
+    <string name="paywall_subtitle">Lisanslı EVSE elektrikçileri &amp; saha keşifçileri için tasarlandı.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash pano &amp; şebeke faturası tarayıcısı</string>
+    <string name="paywall_feat_pdf">Markalı ev sahibi teklifi &amp; AHJ NEC PDF\'i</string>
+    <string name="paywall_feat_sync">Çoklu cihaz bulut anket eşitlemesi</string>
+    <string name="paywall_feat_unlimited">Sınırsız kaydedilen saha anketi &amp; özel kâr marjları</string>
+    <string name="plan_yearly_title">Yıllık Pro</string>
+    <string name="plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="plan_monthly_title">Aylık Pro</string>
+    <string name="plan_lifetime_title">Ömür Boyu Kilit Açma</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+
+    <string name="settings_title">Saha Ayarları &amp; Eşitleme</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_pro_preview">Pro Önizleme Modu (QA / Çevrimdışı Test)</string>
+    <string name="settings_pro_preview_desc">Play Billing olmadan tüm Pro özelliklerini çevrimdışı önizleyin</string>
+    <string name="settings_cloud_section">Bulut Eşitleme &amp; Hesap</string>
+    <string name="settings_signed_in_as">Oturum açıldı: %1$s</string>
+    <string name="settings_offline_local">Çevrimdışı yerel mod (oturum açma isteğe bağlı)</string>
+    <string name="action_google_sign_in">Google ile Oturum Aç</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+
+    <string name="saved_surveys_title">Kaydedilen Pano Anketleri</string>
+    <string name="saved_surveys_empty">Henüz kaydedilen anket yok. Çalışma tezgahında Anketi Kaydet\'e dokunun.</string>
+    <string name="free_limit_banner">Ücretsiz katman yerel olarak 1 aktif anket saklar. Pro, sınırsız anketin kilidini açar.</string>
+
+    <string name="export_sheet_title">Ruhsat &amp; Teklif Dışa Aktarımı</string>
+    <string name="action_share_text">Ruhsat Özetini Paylaş</string>
+    <string name="action_share_csv">CSV Dökümünü Paylaş</string>
+    <string name="action_generate_pdf">Markalı PDF Dışa Aktar (Pro)</string>
+    <string name="action_copy_json">Anket JSON\'unu Kopyala</string>
+    <string name="field_import_json">İçe Aktarmak için Anket JSON\'unu Yapıştır</string>
+    <string name="action_import_json">JSON\'u İçe Aktar</string>
+    <string name="copied_to_clipboard">Panoya kopyalandı</string>
+</resources>

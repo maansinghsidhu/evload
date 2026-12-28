@@ -1,0 +1,6 @@
+Erste Version 1.0.0 von EVLoad:
+- Interaktiver 100A/150A/200A/400A Hauptverteiler-Kapazitätsmesser mit 80%-Dauerlastzeiger
+- NEC 220.82, NEC 220.87 & NEC 625.42 EVEMS Lastrechner
+- Kupfer/Aluminium EVSE-Kabel, Schutzschalter & Spannungsfall-Bemessung
+- Detailliertes EV-Installationsangebot & 3-Optionen-Angebotmatrix
+- Pro CameraX + Gemini 2.5 Flash Schaltschrank- & Rechnungsanalysator, PDF-Export & Cloud-Synchro

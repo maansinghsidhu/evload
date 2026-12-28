@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_calc"
+        android:shortcutId="nec_220_82_check"
+        android:shortcutLongLabel="@string/shortcut_nec_long"
+        android:shortcutShortLabel="@string/shortcut_nec_short">
+        <intent
+            android:action="com.northfield.evload.ACTION_NEC_CALC"
+            android:targetClass="com.northfield.evload.MainActivity"
+            android:targetPackage="com.northfield.evload" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_bid"
+        android:shortcutId="new_ev_bid"
+        android:shortcutLongLabel="@string/shortcut_bid_long"
+        android:shortcutShortLabel="@string/shortcut_bid_short">
+        <intent
+            android:action="com.northfield.evload.ACTION_NEW_EV_BID"
+            android:targetClass="com.northfield.evload.MainActivity"
+            android:targetPackage="com.northfield.evload" />
+    </shortcut>
+</shortcuts>

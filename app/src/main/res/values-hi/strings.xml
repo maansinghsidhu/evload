@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 और EV बिड</string>
+    <string name="widget_name">EVLoad पैनल गेज</string>
+    <string name="widget_description">नवीनतम EV सर्विस पैनल लोड और हेडरूम दिखाता है</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 जाँच</string>
+    <string name="shortcut_bid_short">नई EV बिड</string>
+    <string name="shortcut_bid_long">नई EV बिड</string>
+
+    <string name="mode_load_calc">लोड कैलकुलेटर</string>
+    <string name="mode_wire_drop">वायर और ड्रॉप</string>
+    <string name="mode_ev_bid">EV बिड</string>
+
+    <string name="cd_camera_scan">CameraX पैनल स्कैनर खोलें</string>
+    <string name="cd_saved_surveys">सहेजे गए सर्वे खोलें</string>
+    <string name="cd_settings">सेटिंग्स खोलें</string>
+    <string name="cd_close">बंद करें</string>
+    <string name="cd_delete_survey">सर्वे हटाएं</string>
+    <string name="cd_decrement">मान घटाएं</string>
+    <string name="cd_increment">मान बढ़ाएं</string>
+
+    <string name="badge_pro_active">प्रो</string>
+    <string name="badge_free_tier">फ्री</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">गणित लोड</string>
+    <string name="gauge_headroom_label">हेडरूम</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% निरंतर</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">सर्विस बस</string>
+    <string name="gauge_shed_switches_label">त्वरित 240V और EVEMS टॉगल</string>
+    <string name="toggle_range">रेंज</string>
+    <string name="toggle_dryer">ड्रायर</string>
+    <string name="toggle_water">पानी</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC पास</string>
+    <string name="status_evems_needed">EVEMS आवश्यक</string>
+    <string name="status_upgrade_needed">पैनल अपग्रेड करें</string>
+
+    <string name="section_site_survey">साइट और गणना विधि</string>
+    <string name="field_project_name">प्रोजेक्ट का नाम</string>
+    <string name="field_site_address">साइट का पता</string>
+    <string name="method_nec_220_82">NEC 220.82 वैकल्पिक</string>
+    <string name="method_nec_220_87">NEC 220.87 पीक kW</string>
+    <string name="field_home_sqft">कंडीशनड एरिया (sq ft)</string>
+    <string name="field_small_appliance">छोटे उपकरण सर्किट (1500 VA)</string>
+    <string name="field_peak_kw">12-महीने की पीक यूटिलिटी डिमांड (kW)</string>
+    <string name="field_hvac_cooling">A/C कूलिंग लोड (VA)</string>
+    <string name="field_electric_heat">इलेक्ट्रिक हीट / हीट पंप (VA)</string>
+    <string name="section_240v_loads">घरेलू 240V उपकरण</string>
+    <string name="switch_laundry">लॉन्ड्री सर्किट (1,500 VA)</string>
+    <string name="switch_electric_range">इलेक्ट्रिक रेंज (12,000 VA)</string>
+    <string name="switch_electric_dryer">इलेक्ट्रिक ड्रायर (5,000 VA)</string>
+    <string name="switch_water_heater">इलेक्ट्रिक वाटर हीटर (4,500 VA)</string>
+    <string name="switch_pool_spa">पूल / स्पा उपकरण (6,000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS लोड प्रबंधन</string>
+    <string name="evems_subtitle">घर के चरम मांग के दौरान EVSE शेड करता है</string>
+
+    <string name="section_evse_charger">EVSE निरंतर आउटपुट</string>
+    <string name="section_nec_breakdown">NEC लोड विवरण</string>
+    <string name="row_general_subtotal">सामान्य और उपकरण सबटोटल</string>
+    <string name="row_general_demand" formatted="false">पहले 10kVA @ 100%% + शेष @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">सबसे बड़ा HVAC / हीटिंग @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">EVSE निरंतर डिमांड (125%%)</string>
+    <string name="row_total_calculated">कुल गणना डिमांड</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">सर्वे सहेजें</string>
+    <string name="action_new_survey">नया सर्वे</string>
+
+    <string name="section_conductor_spec">EVSE सर्किट और वोल्टेज ड्रॉप</string>
+    <string name="label_conductor_material">कंडक्टर सामग्री</string>
+    <string name="material_copper">तांबा (Copper)</string>
+    <string name="material_aluminum">एल्युमीनियम</string>
+    <string name="label_wiring_method">रेसवेल / वायरिंग विधि</string>
+    <string name="method_emt">EMT नाली</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">NM-B केबल</string>
+    <string name="field_run_feet">एकतरफा सर्किट रन (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">&lt;= 3%% वोल्टेज ड्रॉप के लिए वायर अपसाइज़ करें</string>
+    <string name="spec_breaker_label">आवश्यक OCPD ब्रेकर</string>
+    <string name="spec_breaker_value">%1$dA 2-पोल</string>
+    <string name="spec_wire_label">चयनित कंडक्टर</string>
+    <string name="spec_ground_label">उपकरण ग्राउंड (NEC 250.122)</string>
+    <string name="spec_raceway_label">नाली / केबल</string>
+    <string name="spec_vdrop_label">वोल्टेज ड्रॉप @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% ठीक</string>
+    <string name="badge_vd_high" formatted="false">3%% से अधिक ड्रॉप</string>
+    <string name="badge_upsized">ड्रॉप के लिए अपसाइज़्ड</string>
+
+    <string name="section_bid_inputs">श्रम, मार्कअप और परमिट इनपुट</string>
+    <string name="field_labor_hours">इंस्टॉल श्रम (hrs)</string>
+    <string name="field_hourly_rate">प्रति घंटा श्रम दर ($)</string>
+    <string name="field_permit_fee">AHJ परमिट शुल्क ($)</string>
+    <string name="field_markup_pct" formatted="false">सामग्री मार्कअप (%%)</string>
+    <string name="switch_panel_heavy_up">सर्विस अपग्रेड भत्ता शामिल करें</string>
+
+    <string name="section_quote_matrix">इंस्टॉल कोट मैट्रिक्स</string>
+    <string name="quote_hardwired">हार्डवायर्ड EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">EVEMS प्रबंधित</string>
+    <string name="badge_recommended">अनुशंसित</string>
+
+    <string name="section_itemized_bid">आइटमलाइज़्ड EV इंस्टॉल बिड</string>
+    <string name="bid_item_wire_raceway">वायर और रेसवेल</string>
+    <string name="bid_item_breaker_hardware">ब्रेकर और हार्डवेयर</string>
+    <string name="bid_item_evems_hardware">EVEMS लोड कंट्रोलर</string>
+    <string name="bid_item_panel_upgrade">सर्विस अपग्रेड</string>
+    <string name="bid_item_labor">इंस्टॉलेशन श्रम</string>
+    <string name="bid_item_permit">परमिट और निरीक्षण</string>
+    <string name="bid_item_markup">सामग्री हैंडलिंग</string>
+    <string name="bid_total_label">अनुमानित बिड कुल</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">शेयर और निर्यात पैकेट</string>
+    <string name="action_cloud_sync">सर्वे सिंक करें</string>
+
+    <string name="camera_hud_title">CameraX पैनल और बिल स्कैनर</string>
+    <string name="camera_hud_subtitle">जेमिनी 2.5 फ्लैश निष्कर्षण के लिए खुले ब्रेकर पैनल डायरेक्टरी या यूटिलिटी डिमांड बिल पर इंगित करें।</string>
+    <string name="camera_reticle_label">मुख्य ब्रेकर और डायरेक्टरी संरेखित करें</string>
+    <string name="action_grant_camera">कैमरा सक्षम करें</string>
+    <string name="action_capture_analyze">कैप्चर और विश्लेषण</string>
+    <string name="action_import_bill_photo">फोटो आयात करें</string>
+    <string name="action_sample_ai_scan">नमूना पैनल स्कैन चलाएं</string>
+    <string name="camera_analyzing">जेमिनी 2.5 फ्लैश के साथ पैनल का विश्लेषण कर रहा है…</string>
+
+    <string name="paywall_title">EVLoad प्रो अनलॉक करें</string>
+    <string name="paywall_subtitle">लाइसेंस प्राप्त EVSE इलेक्ट्रीशियन और फील्ड estimators के लिए निर्मित।</string>
+    <string name="paywall_feat_ai">जेमिनी 2.5 फ्लैश पैनल और यूटिलिटी बिल स्कैनर</string>
+    <string name="paywall_feat_pdf">ब्रांडेड homeowner प्रस्ताव और AHJ NEC PDF</string>
+    <string name="paywall_feat_sync">multi-device क्लाउड सर्वे सिंक</string>
+    <string name="paywall_feat_unlimited">असीमित सहेजे गए साइट सर्वे और कस्टम मार्कअप</string>
+    <string name="plan_yearly_title">वार्षिक प्रो</string>
+    <string name="plan_yearly_badge">सर्वोत्तम मूल्य</string>
+    <string name="plan_monthly_title">मासिक प्रो</string>
+    <string name="plan_lifetime_title">आजीवन अनलॉक</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+
+    <string name="settings_title">फील्ड सेटिंग्स और सिंक</string>
+    <string name="settings_appearance">दिखावट</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_pro_preview">प्रो पूर्वावलोकन मोड (QA / ऑफलाइन टेस्ट)</string>
+    <string name="settings_pro_preview_desc">प्ले बिलिंग के बिना ऑफ़लाइन सभी प्रो सुविधाओं का पूर्वावलोकन करें</string>
+    <string name="settings_cloud_section">क्लाउड सिंक और खाता</string>
+    <string name="settings_signed_in_as">साइन इन किया गया: %1$s</string>
+    <string name="settings_offline_local">ऑफ़लाइन स्थानीय मोड (साइन-इन वैकल्पिक)</string>
+    <string name="action_google_sign_in">गूगल के साथ साइन इन करें</string>
+    <string name="action_sign_out">साइन आउट</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+
+    <string name="saved_surveys_title">सहेजे गए पैनल सर्वे</string>
+    <string name="saved_surveys_empty">अभी तक कोई सर्वे नहीं सहेजा गया। वर्कबेंच में सेव सर्वे टैप करें।</string>
+    <string name="free_limit_banner">फ्री टियर स्थानीय रूप से 1 सक्रिय सर्वे स्टोर करता है। प्रो असीमित सर्वे अनलॉक करता है।</string>
+
+    <string name="export_sheet_title">परमिट और बिड निर्यात</string>
+    <string name="action_share_text">परमिट सारांश शेयर करें</string>
+    <string name="action_share_csv">CSV विवरण शेयर करें</string>
+    <string name="action_generate_pdf">ब्रांडेड PDF निर्यात करें (प्रो)</string>
+    <string name="action_copy_json">सर्वे JSON कॉपी करें</string>
+    <string name="field_import_json">आयात करने के लिए सर्वे JSON पेस्ट करें</string>
+    <string name="action_import_json">JSON आयात करें</string>
+    <string name="copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया</string>
+</resources>

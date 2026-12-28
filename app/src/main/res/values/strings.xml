@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; EV Bid</string>
+    <string name="widget_name">EVLoad Panel Gauge</string>
+    <string name="widget_description">Shows latest EV service panel load and headroom</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 Check</string>
+    <string name="shortcut_bid_short">New EV Bid</string>
+    <string name="shortcut_bid_long">New EV Bid</string>
+
+    <string name="mode_load_calc">Load Calc</string>
+    <string name="mode_wire_drop">Wire &amp; Drop</string>
+    <string name="mode_ev_bid">EV Bid</string>
+
+    <string name="cd_camera_scan">Open CameraX panel scanner</string>
+    <string name="cd_saved_surveys">Open saved surveys</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_delete_survey">Delete survey</string>
+    <string name="cd_decrement">Decrease value</string>
+    <string name="cd_increment">Increase value</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">FREE</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">CALCULATED</string>
+    <string name="gauge_headroom_label">HEADROOM</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% CONT</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">Service Bus</string>
+    <string name="gauge_shed_switches_label">Quick 240V &amp; EVEMS Toggles</string>
+    <string name="toggle_range">Range</string>
+    <string name="toggle_dryer">Dryer</string>
+    <string name="toggle_water">Water</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC PASS</string>
+    <string name="status_evems_needed">EVEMS NEEDED</string>
+    <string name="status_upgrade_needed">UPGRADE PANEL</string>
+
+    <string name="section_site_survey">Site &amp; Calculation Method</string>
+    <string name="field_project_name">Project Name</string>
+    <string name="field_site_address">Site Address</string>
+    <string name="method_nec_220_82">NEC 220.82 Optional</string>
+    <string name="method_nec_220_87">NEC 220.87 Peak kW</string>
+    <string name="field_home_sqft">Conditioned Area (sq ft)</string>
+    <string name="field_small_appliance">Small Appliance Circuits (1500 VA)</string>
+    <string name="field_peak_kw">12-Month Peak Utility Demand (kW)</string>
+    <string name="field_hvac_cooling">A/C Cooling Load (VA)</string>
+    <string name="field_electric_heat">Electric Heat / Heat Pump (VA)</string>
+    <string name="section_240v_loads">Dwelling 240V Appliances</string>
+    <string name="switch_laundry">Laundry Circuit (1,500 VA)</string>
+    <string name="switch_electric_range">Electric Range (12,000 VA)</string>
+    <string name="switch_electric_dryer">Electric Dryer (5,000 VA)</string>
+    <string name="switch_water_heater">Electric Water Heater (4,500 VA)</string>
+    <string name="switch_pool_spa">Pool / Spa Equipment (6,000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS Load Management</string>
+    <string name="evems_subtitle">Sheds EVSE during whole-home peak demand</string>
+
+    <string name="section_evse_charger">EVSE Continuous Output</string>
+    <string name="section_nec_breakdown">NEC Load Breakdown</string>
+    <string name="row_general_subtotal">General &amp; Appliance Subtotal</string>
+    <string name="row_general_demand" formatted="false">First 10kVA @ 100%% + Remainder @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">Largest HVAC / Heating @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">EVSE Continuous Demand (125%%)</string>
+    <string name="row_total_calculated">Total Calculated Demand</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">Save Survey</string>
+    <string name="action_new_survey">New Survey</string>
+
+    <string name="section_conductor_spec">EVSE Circuit &amp; Voltage Drop</string>
+    <string name="label_conductor_material">Conductor Material</string>
+    <string name="material_copper">Copper</string>
+    <string name="material_aluminum">Aluminum</string>
+    <string name="label_wiring_method">Raceway / Wiring Method</string>
+    <string name="method_emt">EMT Conduit</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">NM-B Cable</string>
+    <string name="field_run_feet">One-Way Circuit Run (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">Auto-upsize wire for &lt;= 3%% voltage drop</string>
+    <string name="spec_breaker_label">Required OCPD Breaker</string>
+    <string name="spec_breaker_value">%1$dA 2-Pole</string>
+    <string name="spec_wire_label">Selected Conductor</string>
+    <string name="spec_ground_label">Equipment Ground (NEC 250.122)</string>
+    <string name="spec_raceway_label">Conduit / Cable</string>
+    <string name="spec_vdrop_label">Voltage Drop @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% OK</string>
+    <string name="badge_vd_high" formatted="false">OVER 3%% DROP</string>
+    <string name="badge_upsized">UPSIZED FOR DROP</string>
+
+    <string name="section_bid_inputs">Labor, Markup &amp; Permit Inputs</string>
+    <string name="field_labor_hours">Install Labor (hrs)</string>
+    <string name="field_hourly_rate">Hourly Labor Rate ($)</string>
+    <string name="field_permit_fee">AHJ Permit Fee ($)</string>
+    <string name="field_markup_pct" formatted="false">Material Markup (%%)</string>
+    <string name="switch_panel_heavy_up">Include Service Upgrade Allowance</string>
+
+    <string name="section_quote_matrix">Install Quote Matrix</string>
+    <string name="quote_hardwired">Hardwired EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">EVEMS Managed</string>
+    <string name="badge_recommended">RECOMMENDED</string>
+
+    <string name="section_itemized_bid">Itemized EV Install Bid</string>
+    <string name="bid_item_wire_raceway">Wire &amp; Raceway</string>
+    <string name="bid_item_breaker_hardware">Breaker &amp; Hardware</string>
+    <string name="bid_item_evems_hardware">EVEMS Load Controller</string>
+    <string name="bid_item_panel_upgrade">Service Upgrade</string>
+    <string name="bid_item_labor">Installation Labor</string>
+    <string name="bid_item_permit">Permit &amp; Inspection</string>
+    <string name="bid_item_markup">Material Handling</string>
+    <string name="bid_total_label">Estimated Bid Total</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">Share &amp; Export Packet</string>
+    <string name="action_cloud_sync">Sync Survey</string>
+
+    <string name="camera_hud_title">CameraX Panel &amp; Bill Scanner</string>
+    <string name="camera_hud_subtitle">Point at an open breaker panel directory or import a utility peak demand bill for Gemini 2.5 Flash extraction.</string>
+    <string name="camera_reticle_label">ALIGN MAIN BREAKER &amp; DIRECTORY</string>
+    <string name="action_grant_camera">Enable Camera</string>
+    <string name="action_capture_analyze">Capture &amp; Analyze</string>
+    <string name="action_import_bill_photo">Import Photo</string>
+    <string name="action_sample_ai_scan">Run Sample Panel Scan</string>
+    <string name="camera_analyzing">Analyzing panel with Gemini 2.5 Flash…</string>
+
+    <string name="paywall_title">Unlock EVLoad Pro</string>
+    <string name="paywall_subtitle">Built for licensed EVSE electricians &amp; field estimators.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash panel &amp; utility bill scanner</string>
+    <string name="paywall_feat_pdf">Branded homeowner proposal &amp; AHJ NEC PDF</string>
+    <string name="paywall_feat_sync">Multi-device cloud survey sync</string>
+    <string name="paywall_feat_unlimited">Unlimited saved site surveys &amp; custom markups</string>
+    <string name="plan_yearly_title">Annual Pro</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_lifetime_title">Lifetime Unlock</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+
+    <string name="settings_title">Field Settings &amp; Sync</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_pro_preview">Pro Preview Mode (QA / Offline Test)</string>
+    <string name="settings_pro_preview_desc">Preview all Pro features offline without Play Billing</string>
+    <string name="settings_cloud_section">Cloud Sync &amp; Account</string>
+    <string name="settings_signed_in_as">Signed in: %1$s</string>
+    <string name="settings_offline_local">Offline local mode (sign-in optional)</string>
+    <string name="action_google_sign_in">Sign in with Google</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+
+    <string name="saved_surveys_title">Saved Panel Surveys</string>
+    <string name="saved_surveys_empty">No saved surveys yet. Tap Save Survey in the workbench.</string>
+    <string name="free_limit_banner">Free tier stores 1 active survey locally. Pro unlocks unlimited surveys.</string>
+
+    <string name="export_sheet_title">Permit &amp; Bid Export</string>
+    <string name="action_share_text">Share Permit Summary</string>
+    <string name="action_share_csv">Share CSV Breakdown</string>
+    <string name="action_generate_pdf">Export Branded PDF (Pro)</string>
+    <string name="action_copy_json">Copy Survey JSON</string>
+    <string name="field_import_json">Paste Survey JSON to Import</string>
+    <string name="action_import_json">Import JSON</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+</resources>

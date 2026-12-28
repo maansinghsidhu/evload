@@ -1,0 +1,18 @@
+EVLoad is built for electrical contractors, EVSE installers, and inspectors who need fast, accurate residential service-panel load calculations and homeowner-ready bids right at the panel.
+
+• INTERACTIVE 100A–400A CAPACITY METER
+Monitor total calculated demand against the 80% continuous-duty threshold with a live gauge needle. Toggle 240V electric ranges, dryers, water heaters, and NEC 625.42 EVEMS load management in one tap to see immediate pass/upgrade results.
+
+• NEC 220.82 & NEC 220.87 LOAD ENGINE
+Calculate 100% of the first 10 kVA plus 40% of remaining general, appliance, and square-footage loads alongside 100% of the largest HVAC or heating load and 125% continuous EVSE sizing (16A to 80A), or switch to NEC 220.87 12-month utility peak kW demand.
+
+• WIRE, BREAKER & VOLTAGE DROP SIZER
+Determine required 2-pole OCPD breaker sizing, copper or aluminum AWG conductors across EMT conduit, PVC Schedule 80, and NM-B cable (respecting 60°C NEC 334.80 rules), NEC 250.122 equipment grounds, and automatic upsizing to hold voltage drop at or below 3%.
+
+• ITEMIZED BID & QUOTE MATRIX
+Compare Hardwired EVSE, NEMA 14-50 + GFCI, and EVEMS-managed options side by side with customizable labor hours, hourly rates, material markup, and AHJ permit fees.
+
+• PRO FIELD TOOLS
+Unlock Gemini 2.5 Flash CameraX panel/bill photo parsing, branded homeowner & AHJ permit PDF packets, unlimited site surveys, and optional Google cloud survey sync.
+
+Works 100% offline with zero ads and zero mandatory sign-up.

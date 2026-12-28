@@ -1,0 +1,6 @@
+Rilis awal 1.0.0 dari EVLoad:
+- Meter kapasitas panel-servis interaktif 100A/150A/200A/400A dengan jarum tugas kontinu 80%
+- Kalkulator beban NEC 220.82, NEC 220.87 &amp; NEC 625.42 EVEMS
+- Penentu ukuran kabel EVSE tembaga/aluminium, pemutus &amp; susut tegangan
+- Bid instalasi EV rincian &amp; matriks penawaran 3 opsi
+- Parser panel/tagihan Pro CameraX + Gemini 2.5 Flash, ekspor PDF bermerek &amp; sinkronisasi cloud

@@ -1,0 +1,6 @@
+Version initiale 1.0.0 d'EVLoad :
+- Jauge de capacité de tableau de service 100A/150A/200A/400A interactive avec aiguille de service continu à 80%
+- Calculateur de charge NEC 220.82, NEC 220.87 & EVEMS NEC 625.42
+- Dimensionneur de câbles VE cuivre/aluminium, disjoncteurs et chute de tension
+- Devis d'installation VE détaillé & matrice à 3 options
+- Analyseur Pro CameraX + Gemini 2.5 Flash pour tableaux et factures, export PDF & synchro cloud

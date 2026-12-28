@@ -1,0 +1,18 @@
+EVLoad; doğrudan pano başında hızlı, doğru konut servis panosu yük hesaplamalarına ve ev sahibine hazır tekliflere ihtiyaç duyan elektrik yüklenicileri, EVSE montajcıları ve denetçiler için tasarlanmıştır.
+
+• İNTERAKTİF 100A–400A KAPASİTE ÖLÇER
+Canlı ibre ile %80 sürekli çalışma eşiğine karşı toplam hesaplanan talebi izleyin. Anında geçiş/yükseltme sonuçlarını görmek için tek dokunuşla 240V elektrikli ocak, kurutucu, su ısıtıcı ve NEC 625.42 EVEMS yük yönetimini açıp kapatın.
+
+• NEC 220.82 &amp; NEC 220.87 YÜK MOTORU
+İlk 10 kVA'nın %100'ü ile kalan genel, cihaz ve metrekare yüklerinin %40'ını, en büyük HVAC veya ısıtma yükünün %100'ü ve %125 sürekli EVSE boyutlandırmasıyla (16A ila 80A) birlikte hesaplayın veya NEC 220.87 12 aylık şebeke pik kW talebine geçin.
+
+• KABLO, KESİCİ VE GERİLİM DÜŞÜMÜ BOYUTLANDIRICI
+Gerekli 2 kutuplu OCPD sigorta boyutunu, EMT boru, PVC Schedule 80 ve NM-B kablo üzerindeki bakır veya alüminyum AWG iletkenlerini (60°C NEC 334.80 kurallarına uyarak), NEC 250.122 ekipman topraklamasını ve gerilim düşümünü %3 veya altında tutmak için otomatik kablo büyütmeyi belirleyin.
+
+• KALEM KALEM TEKLİF &amp; TEKLİF MATRİSİ
+Özelleştirilebilir işçilik saatleri, saatlik ücretler, malzeme kâr marjı ve AHJ ruhsat ücretleri ile Sabit Bağlantılı EVSE, NEMA 14-50 + GFCI ve EVEMS yönetimli seçeneklerini yan yana karşılaştırın.
+
+• PRO SAHA ARAÇLARI
+Gemini 2.5 Flash CameraX pano/fatura fotoğraflı ayrıştırma, markalı ev sahibi ve AHJ ruhsat PDF paketleri, sınırsız saha anketi ve isteğe bağlı Google bulut anket eşitlemesini açın.
+
+Hiçbir reklam ve zorunlu kayıt duvarı olmadan %100 çevrimdışı çalışır.

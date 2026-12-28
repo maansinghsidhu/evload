@@ -1,0 +1,18 @@
+EVLoad est conçu pour les électriciens, installateurs de VE et inspecteurs qui ont besoin de calculs précis de charge de tableau résidentiel et de devis prêts pour les clients directement sur le terrain.
+
+• JAUGE DE CAPACITÉ INTERACTIVE 100A–400A
+Surveillez la demande totale calculée par rapport au seuil de service continu de 80% grâce à une aiguille en direct. Activez des plaques 240V, sécheuses, chauffe-eau et la gestion de charge EVEMS NEC 625.42 en un seul geste pour des résultats immédiats de conformité ou de mise à niveau.
+
+• MOTEUR DE CHARGE NEC 220.82 & NEC 220.87
+Calculez 100% des 10 premiers kVA plus 40% des charges générales, d'appareils et de surface restantes, ainsi que 100% de la plus grande charge HVAC ou de chauffage et le dimensionnement continu du VE à 125% (16A à 80A), ou basculez sur la demande de pointe sur 12 mois NEC 220.87.
+
+• DIMENSIONNEMENT DES CÂBLES, DISJONCTEURS ET CHUTE DE TENSION
+Déterminez le disjoncteur OCPD bipolaire requis, les conducteurs AWG en cuivre ou aluminium sous conduit EMT, PVC Sch 80 et câble NM-B (en respectant les règles NEC 334.80 à 60°C), les mises à la terre NEC 250.122 et l'augmentation automatique de section pour maintenir la chute de tension à 3% maximum.
+
+• DEVIS DÉTAILLÉ & MATRICE DE CHOIX
+Comparez les options VE câblé en fixe, NEMA 14-50 + GFCI et géré par EVEMS côte à côte avec des heures de main-d'œuvre personnalisables, taux horaires, marges sur matériel et frais de permis AHJ.
+
+• OUTILS DE TERRAIN PRO
+Débloquez l'analyse photo de tableau et de facture par CameraX et Gemini 2.5 Flash, les dossiers PDF personnalisés pour clients et AHJ, les relevés de chantier illimités et la synchronisation cloud Google optionnelle.
+
+Fonctionne à 100% hors ligne, sans publicité et sans obligation de connexion.

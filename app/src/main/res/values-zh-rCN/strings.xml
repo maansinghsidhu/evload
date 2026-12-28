@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; 电动汽车负荷</string>
+    <string name="widget_name">EVLoad 面板仪表</string>
+    <string name="widget_description">显示最新的EV配电盘负载及富余容量</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 校验</string>
+    <string name="shortcut_bid_short">新建EV报价</string>
+    <string name="shortcut_bid_long">新建EV报价单</string>
+
+    <string name="mode_load_calc">负荷计算</string>
+    <string name="mode_wire_drop">线径与压降</string>
+    <string name="mode_ev_bid">EV报价</string>
+
+    <string name="cd_camera_scan">打开CameraX面板扫描仪</string>
+    <string name="cd_saved_surveys">打开已保存的勘测</string>
+    <string name="cd_settings">打开设置</string>
+    <string name="cd_close">关闭</string>
+    <string name="cd_delete_survey">删除勘测</string>
+    <string name="cd_decrement">减少数值</string>
+    <string name="cd_increment">增加数值</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">免费版</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">计算负荷</string>
+    <string name="gauge_headroom_label">富余容量</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% 连续</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">进线总闸</string>
+    <string name="gauge_shed_switches_label">快捷 240V 与 EVEMS 切换</string>
+    <string name="toggle_range">电灶</string>
+    <string name="toggle_dryer">干衣机</string>
+    <string name="toggle_water">热水器</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC 合格</string>
+    <string name="status_evems_needed">需要 EVEMS</string>
+    <string name="status_upgrade_needed">升级配电盘</string>
+
+    <string name="section_site_survey">现场与计算方法</string>
+    <string name="field_project_name">项目名称</string>
+    <string name="field_site_address">现场地址</string>
+    <string name="method_nec_220_82">NEC 220.82 可选计算法</string>
+    <string name="method_nec_220_87">NEC 220.87 峰值 kW</string>
+    <string name="field_home_sqft">空调面积 (平方英尺)</string>
+    <string name="field_small_appliance">小电器回路 (1500 VA)</string>
+    <string name="field_peak_kw">12个月峰值电力需求 (kW)</string>
+    <string name="field_hvac_cooling">空调制冷负荷 (VA)</string>
+    <string name="field_electric_heat">电采暖 / 热泵 (VA)</string>
+    <string name="section_240v_loads">住宅 240V 负载</string>
+    <string name="switch_laundry">洗衣房回路 (1,500 VA)</string>
+    <string name="switch_electric_range">家用电灶 (12,000 VA)</string>
+    <string name="switch_electric_dryer">家用干衣机 (5,000 VA)</string>
+    <string name="switch_water_heater">电热水器 (4,500 VA)</string>
+    <string name="switch_pool_spa">泳池 / 水疗设备 (6,000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS 负荷管理</string>
+    <string name="evems_subtitle">全屋用电高峰时切断 EVSE</string>
+
+    <string name="section_evse_charger">EVSE 连续输出</string>
+    <string name="section_nec_breakdown">NEC 负荷明细</string>
+    <string name="row_general_subtotal">一般及电器小计</string>
+    <string name="row_general_demand" formatted="false">前 10kVA @ 100%% + 其余 @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">最大 HVAC / 采暖 @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">EVSE 连续需求 (125%%)</string>
+    <string name="row_total_calculated">计算总需求</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">保存勘测</string>
+    <string name="action_new_survey">新建勘测</string>
+
+    <string name="section_conductor_spec">EVSE 回路与压降</string>
+    <string name="label_conductor_material">导线材质</string>
+    <string name="material_copper">铜</string>
+    <string name="material_aluminum">铝</string>
+    <string name="label_wiring_method">配线 / 穿线方式</string>
+    <string name="method_emt">EMT 金属管</string>
+    <string name="method_pvc">PVC 80型硬管</string>
+    <string name="method_nmb">NM-B 护套线</string>
+    <string name="field_run_feet">单程回路长度 (英尺)</string>
+    <string name="switch_auto_upsize" formatted="false">自动增大线径以控制压降 &lt;= 3%%</string>
+    <string name="spec_breaker_label">所需 OCPD 断路器</string>
+    <string name="spec_breaker_value">%1$dA 2极</string>
+    <string name="spec_wire_label">选定导线规格</string>
+    <string name="spec_ground_label">设备接地 (NEC 250.122)</string>
+    <string name="spec_raceway_label">线管 / 电缆</string>
+    <string name="spec_vdrop_label">240V电压降</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% 合格</string>
+    <string name="badge_vd_high" formatted="false">压降超过 3%%</string>
+    <string name="badge_upsized">已为压降增大线径</string>
+
+    <string name="section_bid_inputs">人工、加价与许可证输入</string>
+    <string name="field_labor_hours">安装工时 (小时)</string>
+    <string name="field_hourly_rate">每小时工费 ($)</string>
+    <string name="field_permit_fee">AHJ 许可证费 ($)</string>
+    <string name="field_markup_pct" formatted="false">材料加价率 (%%)</string>
+    <string name="switch_panel_heavy_up">包含配电盘升级预算额度</string>
+
+    <string name="section_quote_matrix">安装报价矩阵</string>
+    <string name="quote_hardwired">固定接线式 EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 插座 + GFCI</string>
+    <string name="quote_evems">EVEMS 智能管理</string>
+    <string name="badge_recommended">推荐</string>
+
+    <string name="section_itemized_bid">电动汽车安装分项报价</string>
+    <string name="bid_item_wire_raceway">电线与线管</string>
+    <string name="bid_item_breaker_hardware">断路器与五金件</string>
+    <string name="bid_item_evems_hardware">EVEMS 负荷控制器</string>
+    <string name="bid_item_panel_upgrade">配电盘升级</string>
+    <string name="bid_item_labor">安装人工费</string>
+    <string name="bid_item_permit">许可证与检验</string>
+    <string name="bid_item_markup">材料仓储与搬运</string>
+    <string name="bid_total_label">预估报价总计</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">分享并导出数据包</string>
+    <string name="action_cloud_sync">同步勘测</string>
+
+    <string name="camera_hud_title">CameraX 配电盘与账单扫描仪</string>
+    <string name="camera_hud_subtitle">拍摄断路器面板目录或公用事业峰值电费账单，由 Gemini 2.5 Flash 自动提取数据。</string>
+    <string name="camera_reticle_label">对准总断路器和目录表</string>
+    <string name="action_grant_camera">启用相机</string>
+    <string name="action_capture_analyze">拍摄并分析</string>
+    <string name="action_import_bill_photo">导入照片</string>
+    <string name="action_sample_ai_scan">运行示例面板扫描</string>
+    <string name="camera_analyzing">正在使用 Gemini 2.5 Flash 分析面板…</string>
+
+    <string name="paywall_title">解锁 EVLoad Pro</string>
+    <string name="paywall_subtitle">专为持证 EVSE 电工及现场报价员打造。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 面板与账单扫描</string>
+    <string name="paywall_feat_pdf">业主方案书 &amp; AHJ NEC PDF 报告</string>
+    <string name="paywall_feat_sync">多设备云端勘测同步</string>
+    <string name="paywall_feat_unlimited">无限保存现场勘测 &amp; 自定义加价</string>
+    <string name="plan_yearly_title">年度 Pro 版</string>
+    <string name="plan_yearly_badge">超值推荐</string>
+    <string name="plan_monthly_title">月度 Pro 版</string>
+    <string name="plan_lifetime_title">永久买断版</string>
+    <string name="action_restore_purchases">恢复购买</string>
+
+    <string name="settings_title">现场设置与同步</string>
+    <string name="settings_appearance">外观</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_pro_preview">Pro 预览模式 (QA / 离线测试)</string>
+    <string name="settings_pro_preview_desc">无需 Play 计费即可离线预览所有 Pro 功能</string>
+    <string name="settings_cloud_section">云同步与账号</string>
+    <string name="settings_signed_in_as">已登录: %1$s</string>
+    <string name="settings_offline_local">离线本地模式 (登录可选)</string>
+    <string name="action_google_sign_in">使用 Google 账号登录</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="action_privacy_policy">隐私政策</string>
+
+    <string name="saved_surveys_title">已保存的配电盘勘测</string>
+    <string name="saved_surveys_empty">暂无保存的勘测。请在工作台中点击“保存勘测”。</string>
+    <string name="free_limit_banner">免费版支持在本地存储 1 个活动勘测。Pro 版解锁无限存储。</string>
+
+    <string name="export_sheet_title">许可证与报价导出</string>
+    <string name="action_share_text">分享许可证摘要</string>
+    <string name="action_share_csv">分享 CSV 明细</string>
+    <string name="action_generate_pdf">导出品牌 PDF (Pro)</string>
+    <string name="action_copy_json">复制勘测 JSON</string>
+    <string name="field_import_json">粘贴勘测 JSON 以导入</string>
+    <string name="action_import_json">导入 JSON</string>
+    <string name="copied_to_clipboard">已复制到剪贴板</string>
+</resources>

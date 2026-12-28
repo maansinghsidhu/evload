@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; EV Bid</string>
+    <string name="widget_name">EVLoad Panel Gauge</string>
+    <string name="widget_description">Zeigt die letzte EV-Unterverteilerlast und Leistungsreserve</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 Prüfung</string>
+    <string name="shortcut_bid_short">Neues EV Bid</string>
+    <string name="shortcut_bid_long">Neues EV Bid</string>
+
+    <string name="mode_load_calc">Lastberechnung</string>
+    <string name="mode_wire_drop">Kabel &amp; Abfall</string>
+    <string name="mode_ev_bid">EV Angebot</string>
+
+    <string name="cd_camera_scan">CameraX-Schaltschrankscanner öffnen</string>
+    <string name="cd_saved_surveys">Gespeicherte Erfassungen öffnen</string>
+    <string name="cd_settings">Einstellungen öffnen</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_delete_survey">Erfassung löschen</string>
+    <string name="cd_decrement">Wert verringern</string>
+    <string name="cd_increment">Wert erhöhen</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATIS</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">BERECHNET</string>
+    <string name="gauge_headroom_label">RESERVE</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% DAUER</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">Hauptschiene</string>
+    <string name="gauge_shed_switches_label">Schnelle 240V &amp; EVEMS Schalter</string>
+    <string name="toggle_range">Herd</string>
+    <string name="toggle_dryer">Trockner</string>
+    <string name="toggle_water">Wasser</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC BESTANDEN</string>
+    <string name="status_evems_needed">EVEMS ERFORDERLICH</string>
+    <string name="status_upgrade_needed">VERTEILER ERWEITERN</string>
+
+    <string name="section_site_survey">Standort &amp; Berechnungsmethode</string>
+    <string name="field_project_name">Projektname</string>
+    <string name="field_site_address">Standortadresse</string>
+    <string name="method_nec_220_82">NEC 220.82 Optional</string>
+    <string name="method_nec_220_87">NEC 220.87 Peak kW</string>
+    <string name="field_home_sqft">Beheizte Fläche (sq ft)</string>
+    <string name="field_small_appliance">Kleinsteuerkreise (1500 VA)</string>
+    <string name="field_peak_kw">12-Monats-Spitzenlast des Versorgers (kW)</string>
+    <string name="field_hvac_cooling">Klimaanlagen-Last (VA)</string>
+    <string name="field_electric_heat">Elektroheizung / Wärmepumpe (VA)</string>
+    <string name="section_240v_loads">240V Haushaltsgeräte</string>
+    <string name="switch_laundry">Waschmaschinenstromkreis (1.500 VA)</string>
+    <string name="switch_electric_range">Elektroherd (12.000 VA)</string>
+    <string name="switch_electric_dryer">Wäschetrockner (5.000 VA)</string>
+    <string name="switch_water_heater">Elektrischer Warmwasserbereiter (4.500 VA)</string>
+    <string name="switch_pool_spa">Pool- / Spa-Anlage (6.000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS Lastmanagement</string>
+    <string name="evems_subtitle">Schaltet EVSE bei Spitzenlast im ganzen Haus ab</string>
+
+    <string name="section_evse_charger">EVSE Dauerleistung</string>
+    <string name="section_nec_breakdown">NEC Lastaufteilung</string>
+    <string name="row_general_subtotal">Allgemeine &amp; Gerätesumme</string>
+    <string name="row_general_demand" formatted="false">Erste 10kVA @ 100%% + Rest @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">Größte HVAC / Heizung @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">EVSE Dauerlast (125%%)</string>
+    <string name="row_total_calculated">Berechnete Gesamtlast</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">Erfassung Speichern</string>
+    <string name="action_new_survey">Neue Erfassung</string>
+
+    <string name="section_conductor_spec">EVSE Stromkreis &amp; Spannungsfall</string>
+    <string name="label_conductor_material">Leitermaterial</string>
+    <string name="material_copper">Kupfer</string>
+    <string name="material_aluminum">Aluminium</string>
+    <string name="label_wiring_method">Leerrohr / Verlegemethode</string>
+    <string name="method_emt">EMT-Rohr</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">NM-B Kabel</string>
+    <string name="field_run_feet">Einfacher Leitungsweg (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">Leiterquerschnitt automatisch erhöhen für &lt;= 3%% Spannungsfall</string>
+    <string name="spec_breaker_label">Erforderlicher OCPD Schutzschalter</string>
+    <string name="spec_breaker_value">%1$dA 2-polig</string>
+    <string name="spec_wire_label">Ausgewählter Leiter</string>
+    <string name="spec_ground_label">Schutzleiter (NEC 250.122)</string>
+    <string name="spec_raceway_label">Leerrohr / Kabel</string>
+    <string name="spec_vdrop_label">Spannungsfall @ 240V</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% OK</string>
+    <string name="badge_vd_high" formatted="false">ÜBER 3%% ABFALL</string>
+    <string name="badge_upsized">WEGEN ABFALL VERGRÖßERT</string>
+
+    <string name="section_bid_inputs">Arbeit, Aufschlag &amp; Genehmigungsdaten</string>
+    <string name="field_labor_hours">Installationsstunden (Std.)</string>
+    <string name="field_hourly_rate">Stundensatz ($)</string>
+    <string name="field_permit_fee">Behörden-Genehmigungsgebühr ($)</string>
+    <string name="field_markup_pct" formatted="false">Materialaufschlag (%%)</string>
+    <string name="switch_panel_heavy_up">Pauschale für Verteilererweiterung einbeziehen</string>
+
+    <string name="section_quote_matrix">Installations-Angebotmatrix</string>
+    <string name="quote_hardwired">Festverdrahtetes EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 + FI-Schutzschalter</string>
+    <string name="quote_evems">EVEMS Gesteuert</string>
+    <string name="badge_recommended">EMPFOHLEN</string>
+
+    <string name="section_itemized_bid">Detailliertes EV-Installationsangebot</string>
+    <string name="bid_item_wire_raceway">Kabel &amp; Leerrohr</string>
+    <string name="bid_item_breaker_hardware">Schutzschalter &amp; Zubehör</string>
+    <string name="bid_item_evems_hardware">EVEMS Lastregler</string>
+    <string name="bid_item_panel_upgrade">Verteilererweiterung</string>
+    <string name="bid_item_labor">Installationsarbeit</string>
+    <string name="bid_item_permit">Genehmigung &amp; Abnahme</string>
+    <string name="bid_item_markup">Materialhandling</string>
+    <string name="bid_total_label">Geschätzte Angebotssumme</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">Paket Teilen &amp; Exportieren</string>
+    <string name="action_cloud_sync">Erfassung Synchronisieren</string>
+
+    <string name="camera_hud_title">CameraX Schaltschrank- &amp; Rechnungsscanner</string>
+    <string name="camera_hud_subtitle">Auf ein offenes Schutzschalterverzeichnis oder eine Spitzenlastrechnung richten zur Extraktion mit Gemini 2.5 Flash.</string>
+    <string name="camera_reticle_label">HAUPTSCHUTZSCHALTER &amp; VERZEICHNIS AUSRICHTEN</string>
+    <string name="action_grant_camera">Kamera Freigeben</string>
+    <string name="action_capture_analyze">Erfassen &amp; Analysieren</string>
+    <string name="action_import_bill_photo">Foto Importieren</string>
+    <string name="action_sample_ai_scan">Beispiel-Schaltschrankscan Ausführen</string>
+    <string name="camera_analyzing">Analysiere Schaltschrank mit Gemini 2.5 Flash…</string>
+
+    <string name="paywall_title">EVLoad Pro Freischalten</string>
+    <string name="paywall_subtitle">Entwickelt für lizenzierte EVSE-Elektriker &amp; Kalkulatoren.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Schaltschrank- &amp; Rechnungsscanner</string>
+    <string name="paywall_feat_pdf">Hausbesitzer-Angebot &amp; behördliches NEC-PDF</string>
+    <string name="paywall_feat_sync">Geräteübergreifende Cloud-Erfassungssynchronisation</string>
+    <string name="paywall_feat_unlimited">Unbegrenzte gespeicherte Erfassungen &amp; eigene Aufschläge</string>
+    <string name="plan_yearly_title">Jahres-Pro</string>
+    <string name="plan_yearly_badge">BESTES ANGEBOT</string>
+    <string name="plan_monthly_title">Monats-Pro</string>
+    <string name="plan_lifetime_title">Lebenslange Freischaltung</string>
+    <string name="action_restore_purchases">Käufe Wiederherstellen</string>
+
+    <string name="settings_title">Feldeinstellungen &amp; Synchronisation</string>
+    <string name="settings_appearance">Darstellung</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_pro_preview">Pro Vorschaumodus (QA / Offline-Test)</string>
+    <string name="settings_pro_preview_desc">Alle Pro-Funktionen offline ohne Google Play Billing testen</string>
+    <string name="settings_cloud_section">Cloud-Synchronisation &amp; Konto</string>
+    <string name="settings_signed_in_as">Angemeldet als: %1$s</string>
+    <string name="settings_offline_local">Lokaler Offline-Modus (Anmeldung optional)</string>
+    <string name="action_google_sign_in">Mit Google Anmelden</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="action_privacy_policy">Datenschutzrichtlinie</string>
+
+    <string name="saved_surveys_title">Gespeicherte Schaltschrankerfassungen</string>
+    <string name="saved_surveys_empty">Noch keine Erfassungen gespeichert. Tippen Sie auf Erfassung Speichern in der Werkbank.</string>
+    <string name="free_limit_banner">Die Gratisversion speichert 1 aktive Erfassung lokal. Pro schaltet unbegrenzte Erfassungen frei.</string>
+
+    <string name="export_sheet_title">Genehmigungs- &amp; Angebotsexport</string>
+    <string name="action_share_text">Genehmigungsübersicht Teilen</string>
+    <string name="action_share_csv">CSV-Aufteilung Teilen</string>
+    <string name="action_generate_pdf">Branded PDF Exportieren (Pro)</string>
+    <string name="action_copy_json">Erfassungs-JSON Kopieren</string>
+    <string name="field_import_json">Erfassungs-JSON zum Importieren einfügen</string>
+    <string name="action_import_json">JSON Importieren</string>
+    <string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
+</resources>

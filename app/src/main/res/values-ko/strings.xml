@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EVLoad</string>
+    <string name="app_subtitle">NEC 220.82 &amp; EV 입선 계산</string>
+    <string name="widget_name">EVLoad 패널 게이지</string>
+    <string name="widget_description">최신 EV 분전반 부하 및 여유 용량 표시</string>
+    <string name="shortcut_nec_short">NEC 220.82</string>
+    <string name="shortcut_nec_long">NEC 220.82 검사</string>
+    <string name="shortcut_bid_short">신규 EV 견적</string>
+    <string name="shortcut_bid_long">신규 EV 견적 작성</string>
+
+    <string name="mode_load_calc">부하 계산</string>
+    <string name="mode_wire_drop">전선 및 전압강하</string>
+    <string name="mode_ev_bid">EV 견적</string>
+
+    <string name="cd_camera_scan">CameraX 패널 스캐너 열기</string>
+    <string name="cd_saved_surveys">저장된 조사 열기</string>
+    <string name="cd_settings">설정 열기</string>
+    <string name="cd_close">닫기</string>
+    <string name="cd_delete_survey">조사 삭제</string>
+    <string name="cd_decrement">값 감소</string>
+    <string name="cd_increment">값 증가</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">무료</string>
+    <string name="hud_bus_pill">%1$dA · 80%%=%2$dA</string>
+    <string name="hud_evse_pill">EVSE %1$dA</string>
+
+    <string name="gauge_calculated_label">계산됨</string>
+    <string name="gauge_headroom_label">여유 용량</string>
+    <string name="gauge_limit_80_label" formatted="false">80%% 연속</string>
+    <string name="gauge_amps_format">%1$.1f A</string>
+    <string name="gauge_headroom_format">%1$+.1f A</string>
+    <string name="gauge_service_rating_label">인입 메인</string>
+    <string name="gauge_shed_switches_label">빠른 240V 및 EVEMS 토글</string>
+    <string name="toggle_range">레인지</string>
+    <string name="toggle_dryer">건조기</string>
+    <string name="toggle_water">온수기</string>
+    <string name="toggle_evems">EVEMS</string>
+
+    <string name="status_nec_pass">NEC 적합</string>
+    <string name="status_evems_needed">EVEMS 필요</string>
+    <string name="status_upgrade_needed">패널 업그레이드 필요</string>
+
+    <string name="section_site_survey">현장 및 계산 방식</string>
+    <string name="field_project_name">프로젝트명</string>
+    <string name="field_site_address">현장 주소</string>
+    <string name="method_nec_220_82">NEC 220.82 선택 방식</string>
+    <string name="method_nec_220_87">NEC 220.87 피크 kW</string>
+    <string name="field_home_sqft">공조 면적 (sq ft)</string>
+    <string name="field_small_appliance">소형 가전 회로 (1500 VA)</string>
+    <string name="field_peak_kw">12개월 최대 전력 피크 수요 (kW)</string>
+    <string name="field_hvac_cooling">에어컨 냉방 부하 (VA)</string>
+    <string name="field_electric_heat">전기 난방 / 히트펌프 (VA)</string>
+    <string name="section_240v_loads">주택용 240V 부하</string>
+    <string name="switch_laundry">세탁기 회로 (1,500 VA)</string>
+    <string name="switch_electric_range">전기 레인지 (12,000 VA)</string>
+    <string name="switch_electric_dryer">전기 건조기 (5,000 VA)</string>
+    <string name="switch_water_heater">전기 온수기 (4,500 VA)</string>
+    <string name="switch_pool_spa">수영장 / 스파 장비 (6,000 VA)</string>
+    <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS 부하 관리</string>
+    <string name="evems_subtitle">전체 가정 피크 수요 시 EVSE 차단</string>
+
+    <string name="section_evse_charger">EVSE 연속 출력</string>
+    <string name="section_nec_breakdown">NEC 부하 내역</string>
+    <string name="row_general_subtotal">일반 및 가전 소계</string>
+    <string name="row_general_demand" formatted="false">처음 10kVA @ 100%% + 나머지 @ 40%%</string>
+    <string name="row_hvac_largest" formatted="false">최대 HVAC / 난방 @ 100%%</string>
+    <string name="row_evse_demand" formatted="false">EVSE 연속 수요 (125%%)</string>
+    <string name="row_total_calculated">총 계산된 수요</string>
+    <string name="va_format">%1$d VA</string>
+    <string name="action_save_survey">조사 저장</string>
+    <string name="action_new_survey">새 조사</string>
+
+    <string name="section_conductor_spec">EVSE 회로 및 전압강하</string>
+    <string name="label_conductor_material">도체 재질</string>
+    <string name="material_copper">구리</string>
+    <string name="material_aluminum">알루미늄</string>
+    <string name="label_wiring_method">배관 / 배선 방식</string>
+    <string name="method_emt">EMT 전선관</string>
+    <string name="method_pvc">PVC Sch 80</string>
+    <string name="method_nmb">NM-B 케이블</string>
+    <string name="field_run_feet">편도 회로 길이 (ft)</string>
+    <string name="switch_auto_upsize" formatted="false">전압강하 &lt;= 3%%를 위해 전선 규격 확대</string>
+    <string name="spec_breaker_label">필요 OCPD 차단기</string>
+    <string name="spec_breaker_value">%1$dA 2극</string>
+    <string name="spec_wire_label">선택된 도체</string>
+    <string name="spec_ground_label">장비 접지 (NEC 250.122)</string>
+    <string name="spec_raceway_label">전선관 / 케이블</string>
+    <string name="spec_vdrop_label">240V에서의 전압강하</string>
+    <string name="spec_vdrop_value">%1$.2fV (%2$.2f%%)</string>
+    <string name="badge_vd_pass" formatted="false">NEC 3%% OK</string>
+    <string name="badge_vd_high" formatted="false">3%% 초과 강하</string>
+    <string name="badge_upsized">강하 방지 규격 확대</string>
+
+    <string name="section_bid_inputs">노임, 마크업 및 허가증 입력</string>
+    <string name="field_labor_hours">설치 공수 (시간)</string>
+    <string name="field_hourly_rate">시간당 임금 ($)</string>
+    <string name="field_permit_fee">AHJ 허가 수수료 ($)</string>
+    <string name="field_markup_pct" formatted="false">자재 마크업 (%%)</string>
+    <string name="switch_panel_heavy_up">패널 업그레이드 여유 비용 포함</string>
+
+    <string name="section_quote_matrix">설치 견적 매트릭스</string>
+    <string name="quote_hardwired">하드와이어드 EVSE</string>
+    <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
+    <string name="quote_evems">EVEMS 연동형</string>
+    <string name="badge_recommended">추천</string>
+
+    <string name="section_itemized_bid">항목별 EV 설치 견적</string>
+    <string name="bid_item_wire_raceway">전선 및 배관</string>
+    <string name="bid_item_breaker_hardware">차단기 및 부속 자재</string>
+    <string name="bid_item_evems_hardware">EVEMS 부하 제어기</string>
+    <string name="bid_item_panel_upgrade">분전반 업그레이드</string>
+    <string name="bid_item_labor">설치 공사비</string>
+    <string name="bid_item_permit">허가 및 검사</string>
+    <string name="bid_item_markup">자재 관리비</string>
+    <string name="bid_total_label">예상 견적 합계</string>
+    <string name="currency_format">$%1$.2f</string>
+    <string name="action_export_share">공유 및 패킷 내보내기</string>
+    <string name="action_cloud_sync">조사 동기화</string>
+
+    <string name="camera_hud_title">CameraX 패널 및 청구서 스캐너</string>
+    <string name="camera_hud_subtitle">배전반 차단기 디렉토리나 유틸리티 피크 수요 청구서를 촬영하여 Gemini 2.5 Flash로 자동 추출하세요.</string>
+    <string name="camera_reticle_label">메인 차단기 및 디렉토리를 맞추세요</string>
+    <string name="action_grant_camera">카메라 허용</string>
+    <string name="action_capture_analyze">촬영 및 분석</string>
+    <string name="action_import_bill_photo">사진 가져오기</string>
+    <string name="action_sample_ai_scan">샘플 패널 스캔 실행</string>
+    <string name="camera_analyzing">Gemini 2.5 Flash로 패널 분석 중…</string>
+
+    <string name="paywall_title">EVLoad Pro 잠금 해제</string>
+    <string name="paywall_subtitle">공인 EVSE 전기기사 및 현장 견적 전문가용.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 패널 및 청구서 스캐너</string>
+    <string name="paywall_feat_pdf">주택 소유자용 제안서 &amp; AHJ NEC PDF 패킷</string>
+    <string name="paywall_feat_sync">멀티 기기 클라우드 조사 동기화</string>
+    <string name="paywall_feat_unlimited">무제한 저장 현장 조사 및 커스텀 마크업</string>
+    <string name="plan_yearly_title">연간 Pro</string>
+    <string name="plan_yearly_badge">최고 가성비</string>
+    <string name="plan_monthly_title">월간 Pro</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="action_restore_purchases">구매 복원</string>
+
+    <string name="settings_title">현장 설정 및 동기화</string>
+    <string name="settings_appearance">화면 테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_pro_preview">Pro 미리보기 모드 (QA / 오프라인 테스트)</string>
+    <string name="settings_pro_preview_desc">Play 결제 없이 오프라인에서 모든 Pro 기능 미리보기</string>
+    <string name="settings_cloud_section">클라우드 동기화 및 계정</string>
+    <string name="settings_signed_in_as">로그인됨: %1$s</string>
+    <string name="settings_offline_local">오프라인 로컬 모드 (로그인 선택 사항)</string>
+    <string name="action_google_sign_in">Google로 로그인</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+
+    <string name="saved_surveys_title">저장된 분전반 조사</string>
+    <string name="saved_surveys_empty">저장된 조사가 없습니다. 워크벤치에서 조사 저장을 누르세요.</string>
+    <string name="free_limit_banner">무료 플랜은 1개의 활성 조사를 로컬에 저장합니다. Pro에서 무제한.</string>
+
+    <string name="export_sheet_title">허가 및 견적 내보내기</string>
+    <string name="action_share_text">허가 요약 공유</string>
+    <string name="action_share_csv">CSV 내역 공유</string>
+    <string name="action_generate_pdf">브랜드 PDF 내보내기 (Pro)</string>
+    <string name="action_copy_json">조사 JSON 복사</string>
+    <string name="field_import_json">가져올 조사 JSON 붙여넣기</string>
+    <string name="action_import_json">JSON 가져오기</string>
+    <string name="copied_to_clipboard">클립보드에 복사됨</string>
+</resources>
