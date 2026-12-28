@@ -1,0 +1,44 @@
+appId: com.northfield.evload
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "canvas_capacity_gauge"
+- assertVisible:
+    id: "txt_total_calculated_amps"
+- assertVisible:
+    id: "badge_load_status"
+- takeScreenshot: "01-light-workbench-hud"
+
+# Test interactive 100A bus switch + NEC 625.42 EVEMS toggle on Capacity HUD
+- tapOn:
+    id: "btn_bus_100"
+- assertVisible: "EVEMS NEEDED"
+- tapOn:
+    id: "hud_toggle_evems"
+- assertVisible: "NEC PASS"
+
+# Switch back to 200A and test CameraX AI HUD sample extraction
+- tapOn:
+    id: "btn_bus_200"
+- tapOn:
+    id: "btn_open_camera_hud"
+- assertVisible:
+    id: "sheet_camera_hud"
+- tapOn:
+    id: "btn_sample_ai_scan"
+- assertVisible:
+    id: "canvas_capacity_gauge"
+
+# Scroll down along outer edge (avoiding center controls) to adjust sq ft and save survey
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 28%"
+- tapOn:
+    id: "btn_sqft_plus"
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 22%"
+- tapOn:
+    id: "btn_save_survey"
+- takeScreenshot: "01-nec22082-saved"

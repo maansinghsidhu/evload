@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.evload.EvLoadApplication
 import com.northfield.evload.data.ai.PanelAiParserRepository
@@ -72,6 +73,7 @@ data class EvLoadUiState(
 
 class EvLoadViewModel(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
 
     private val app = application as? EvLoadApplication
@@ -81,8 +83,19 @@ class EvLoadViewModel(
     private val aiRepo = app?.aiParserRepository ?: PanelAiParserRepository(application)
     private val syncRepo = app?.cloudSyncRepository
 
-    private val modeFlow = MutableStateFlow(WorkbenchMode.LOAD_CALC)
-    private val draftSurveyFlow = MutableStateFlow(PanelSurveyInput())
+    @Volatile
+    private var skipInitRoomLoad: Boolean = savedStateHandle.contains(KEY_DRAFT_SURVEY_JSON)
+
+    private val modeFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_WORKBENCH_MODE)
+            ?.let { runCatching { WorkbenchMode.valueOf(it) }.getOrNull() }
+            ?: WorkbenchMode.LOAD_CALC,
+    )
+    private val draftSurveyFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_DRAFT_SURVEY_JSON)
+            ?.let { ExportFormatter.fromSurveyJson(it).getOrNull() }
+            ?: PanelSurveyInput(),
+    )
     private val transientFlow = MutableStateFlow(TransientUiFlags())
 
     private data class TransientUiFlags(
@@ -152,13 +165,15 @@ class EvLoadViewModel(
         billingRepo?.connectAndRefresh()
         syncRepo?.refreshAuthState()
         viewModelScope.launch(Dispatchers.IO) {
+            if (skipInitRoomLoad) return@launch
             val latest = runCatching { surveyDao?.getLatestSurvey()?.toDomain() }.getOrNull()
-            if (latest != null) {
+            if (latest != null && !skipInitRoomLoad) {
                 draftSurveyFlow.value = latest
-            } else {
+                savedStateHandle[KEY_DRAFT_SURVEY_JSON] = ExportFormatter.toSurveyJson(latest)
+            } else if (!skipInitRoomLoad) {
                 val prefs = runCatching { prefsRepo?.getSnapshot() }.getOrNull()
-                if (prefs != null) {
-                    draftSurveyFlow.update {
+                if (prefs != null && !skipInitRoomLoad) {
+                    updateSurvey {
                         it.copy(
                             hourlyLaborRate = prefs.defaultHourlyRate,
                             materialMarkupPercent = prefs.defaultMarkupPercent,
@@ -177,21 +192,26 @@ class EvLoadViewModel(
 
     fun setMode(mode: WorkbenchMode) {
         modeFlow.value = mode
+        savedStateHandle[KEY_WORKBENCH_MODE] = mode.name
     }
 
     fun applyShortcutAction(action: String?) {
         when (action) {
-            ACTION_NEC_CALC -> modeFlow.value = WorkbenchMode.LOAD_CALC
+            ACTION_NEC_CALC -> setMode(WorkbenchMode.LOAD_CALC)
             ACTION_NEW_EV_BID -> {
-                startNewSurvey()
-                modeFlow.value = WorkbenchMode.EV_BID
+                skipInitRoomLoad = true
+                draftNewSurveyInternal()
+                setMode(WorkbenchMode.EV_BID)
             }
         }
     }
 
     fun updateSurvey(transform: (PanelSurveyInput) -> PanelSurveyInput) {
+        skipInitRoomLoad = true
         draftSurveyFlow.update { current ->
-            transform(current).copy(updatedAtEpochMs = System.currentTimeMillis())
+            val updated = transform(current).copy(updatedAtEpochMs = System.currentTimeMillis())
+            savedStateHandle[KEY_DRAFT_SURVEY_JSON] = ExportFormatter.toSurveyJson(updated)
+            updated
         }
     }
 
@@ -234,8 +254,13 @@ class EvLoadViewModel(
             }
             return
         }
-        val prefs = state.preferences
-        draftSurveyFlow.value = PanelSurveyInput(
+        draftNewSurveyInternal()
+    }
+
+    private fun draftNewSurveyInternal() {
+        skipInitRoomLoad = true
+        val prefs = uiState.value.preferences
+        val fresh = PanelSurveyInput(
             id = "survey-${UUID.randomUUID().toString().take(8)}",
             projectName = "New EV Panel Survey",
             address = "",
@@ -244,6 +269,8 @@ class EvLoadViewModel(
             permitFee = prefs.defaultPermitFee,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
+        draftSurveyFlow.value = fresh
+        savedStateHandle[KEY_DRAFT_SURVEY_JSON] = ExportFormatter.toSurveyJson(fresh)
     }
 
     fun saveCurrentSurvey() {
@@ -475,5 +502,7 @@ class EvLoadViewModel(
     companion object {
         const val ACTION_NEC_CALC = "com.northfield.evload.ACTION_NEC_CALC"
         const val ACTION_NEW_EV_BID = "com.northfield.evload.ACTION_NEW_EV_BID"
+        private const val KEY_WORKBENCH_MODE = "workbench_mode"
+        private const val KEY_DRAFT_SURVEY_JSON = "draft_survey_json"
     }
 }

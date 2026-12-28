@@ -4,9 +4,7 @@
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
 }
--keepclasseswithmembers class * {
-    @kotlinx.serialization.Serializable <fields>;
-}
+-keep @kotlinx.serialization.Serializable class com.northfield.evload.** { *; }
 -keep,includedescriptorclasses class com.northfield.evload.**$$serializer { *; }
 -keepclassmembers class com.northfield.evload.** {
     *** Companion;
@@ -27,10 +25,10 @@
 -keepclassmembers class com.northfield.evload.data.sync.** { *; }
 -keepclassmembers class com.northfield.evload.data.ai.** { *; }
 
-# AndroidViewModel reflection constructors
--keepclassmembers class * extends androidx.lifecycle.AndroidViewModel {
+# AndroidViewModel reflection constructors (including SavedStateHandle)
+-keep class * extends androidx.lifecycle.AndroidViewModel {
     <init>(android.app.Application);
-    <init>(android.app.Application, ...);
+    <init>(android.app.Application, androidx.lifecycle.SavedStateHandle);
 }
 
 # Jetpack Glance

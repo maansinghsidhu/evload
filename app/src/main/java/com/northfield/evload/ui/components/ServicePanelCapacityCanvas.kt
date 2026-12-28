@@ -179,7 +179,7 @@ private fun CapacityArcGauge(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(118.dp),
+            .heightIn(min = 128.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Canvas(
@@ -309,7 +309,7 @@ private fun ServiceBusSelectorRow(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 38.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(if (selected) BrandVoltCobalt else Color(0xFF1A2722))
                     .border(
@@ -404,7 +404,7 @@ private fun HudLoadToggleChip(
     var dragAccum = 0f
     Box(
         modifier = modifier
-            .heightIn(min = 38.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(9.dp))
             .background(if (active) accent.copy(alpha = 0.22f) else Color(0xFF16221D))
             .border(
