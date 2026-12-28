@@ -116,6 +116,14 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    lint {
+        abortOnError = true
+        warningsAsErrors = false
+        checkReleaseBuilds = false
+        disable.add("GradleDependency")
+        disable.add("AndroidGradlePluginVersion")
+    }
 }
 
 ksp {
@@ -138,14 +146,6 @@ spotless {
         target("*.gradle.kts")
         ktlint("1.3.1")
     }
-}
-
-lint {
-    abortOnError = true
-    warningsAsErrors = false
-    checkReleaseBuilds = false
-    disable.add("GradleDependency")
-    disable.add("AndroidGradlePluginVersion")
 }
 
 tasks.withType<Test>().configureEach {
