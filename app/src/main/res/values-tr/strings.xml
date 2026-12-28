@@ -59,7 +59,7 @@
     <string name="switch_water_heater">Elektrikli Su Isıtıcısı (4.500 VA)</string>
     <string name="switch_pool_spa">Havuz / Spa Ekipmanı (6.000 VA)</string>
     <string name="switch_evems_load_mgmt">NEC 625.42 EVEMS Yük Yönetimi</string>
-    <string name="evems_subtitle">Ev genelindeki pik talepte EVSE'yi kapatır</string>
+    <string name="evems_subtitle">Ev genelindeki pik talepte EVSE\'yi kapatır</string>
 
     <string name="section_evse_charger">EVSE Sürekli Çıkışı</string>
     <string name="section_nec_breakdown">NEC Yük Dağılımı</string>

@@ -3,7 +3,7 @@
     <string name="app_name">EVLoad</string>
     <string name="app_subtitle">NEC 220.82 e bid EV</string>
     <string name="widget_name">Gauge pannello EVLoad</string>
-    <string name="widget_description">Mostra l'ultimo carico del quadro elettrico EV e margine</string>
+    <string name="widget_description">Mostra l\'ultimo carico del quadro elettrico EV e margine</string>
     <string name="shortcut_nec_short">NEC 220.82</string>
     <string name="shortcut_nec_long">Controllo NEC 220.82</string>
     <string name="shortcut_bid_short">Nuovo preventivo EV</string>
@@ -120,7 +120,7 @@
     <string name="action_cloud_sync">Sincronizza rilievo</string>
 
     <string name="camera_hud_title">Scanner pannello e bolletta CameraX</string>
-    <string name="camera_hud_subtitle">Inquadra il quadro elettrico o importa la bolletta del picco di consumo per l'estrazione con Gemini 2.5 Flash.</string>
+    <string name="camera_hud_subtitle">Inquadra il quadro elettrico o importa la bolletta del picco di consumo per l\'estrazione con Gemini 2.5 Flash.</string>
     <string name="camera_reticle_label">ALLINEA INTERRUTTORE GENERALE E TABELLA</string>
     <string name="action_grant_camera">Abilita fotocamera</string>
     <string name="action_capture_analyze">Scatta e analizza</string>

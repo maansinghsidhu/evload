@@ -93,25 +93,25 @@
     <string name="badge_vd_high" formatted="false">CHUTE SUPÉRIEURE À 3%%</string>
     <string name="badge_upsized">SECTION AUGMENTÉE POUR LA CHUTE</string>
 
-    <string name="section_bid_inputs">Main-d'œuvre, Marge &amp; Permis</string>
-    <string name="field_labor_hours">Heures de main-d'œuvre (h)</string>
+    <string name="section_bid_inputs">Main-d\'œuvre, Marge &amp; Permis</string>
+    <string name="field_labor_hours">Heures de main-d\'œuvre (h)</string>
     <string name="field_hourly_rate">Taux horaire ($)</string>
     <string name="field_permit_fee">Frais de permis AHJ ($)</string>
     <string name="field_markup_pct" formatted="false">Marge sur matériel (%%)</string>
-    <string name="switch_panel_heavy_up">Inclure l'allocation pour mise à niveau du service</string>
+    <string name="switch_panel_heavy_up">Inclure l\'allocation pour mise à niveau du service</string>
 
-    <string name="section_quote_matrix">Matrice de devis d'installation</string>
+    <string name="section_quote_matrix">Matrice de devis d\'installation</string>
     <string name="quote_hardwired">EVSE câblé en fixe</string>
     <string name="quote_nema_1450">NEMA 14-50 + GFCI</string>
     <string name="quote_evems">Géré par EVEMS</string>
     <string name="badge_recommended">RECOMMANDÉ</string>
 
-    <string name="section_itemized_bid">Devis d'installation VE détaillé</string>
+    <string name="section_itemized_bid">Devis d\'installation VE détaillé</string>
     <string name="bid_item_wire_raceway">Câble &amp; Conduit</string>
     <string name="bid_item_breaker_hardware">Disjoncteur &amp; Quincaillerie</string>
     <string name="bid_item_evems_hardware">Contrôleur de charge EVEMS</string>
     <string name="bid_item_panel_upgrade">Mise à niveau du service</string>
-    <string name="bid_item_labor">Main-d'œuvre d'installation</string>
+    <string name="bid_item_labor">Main-d\'œuvre d\'installation</string>
     <string name="bid_item_permit">Permis &amp; Inspection</string>
     <string name="bid_item_markup">Manutention du matériel</string>
     <string name="bid_total_label">Total estimé du devis</string>
@@ -120,7 +120,7 @@
     <string name="action_cloud_sync">Synchroniser le relevé</string>
 
     <string name="camera_hud_title">Scanner de tableau &amp; facture CameraX</string>
-    <string name="camera_hud_subtitle">Pointez vers le répertoire d'un tableau ou importez une facture de pointe pour extraction par Gemini 2.5 Flash.</string>
+    <string name="camera_hud_subtitle">Pointez vers le répertoire d\'un tableau ou importez une facture de pointe pour extraction par Gemini 2.5 Flash.</string>
     <string name="camera_reticle_label">ALIGNER LE DISJONCTEUR PRINCIPAL &amp; RÉPERTOIRE</string>
     <string name="action_grant_camera">Activer la caméra</string>
     <string name="action_capture_analyze">Capturer &amp; Analyser</string>
@@ -156,7 +156,7 @@
     <string name="action_privacy_policy">Politique de confidentialité</string>
 
     <string name="saved_surveys_title">Relevés de tableau enregistrés</string>
-    <string name="saved_surveys_empty">Aucun relevé enregistré. Touchez Enregistrer le relevé dans l'établi.</string>
+    <string name="saved_surveys_empty">Aucun relevé enregistré. Touchez Enregistrer le relevé dans l\'établi.</string>
     <string name="free_limit_banner">La version gratuite stocke 1 relevé actif localement. Pro débloque les relevés illimités.</string>
 
     <string name="export_sheet_title">Export de permis &amp; devis</string>
