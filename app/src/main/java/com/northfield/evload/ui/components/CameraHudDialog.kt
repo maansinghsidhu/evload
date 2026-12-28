@@ -203,7 +203,7 @@ private fun CameraPreviewViewport(
                     cameraProviderFuture.addListener(
                         {
                             runCatching {
-                                val cameraProvider = cameraProviderFuture.get()
+                                val cameraProvider: ProcessCameraProvider = cameraProviderFuture.get()
                                 val preview = Preview.Builder().build().also {
                                     it.surfaceProvider = previewView.surfaceProvider
                                 }
