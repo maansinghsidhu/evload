@@ -56,7 +56,6 @@ import com.northfield.evload.domain.model.WiringMethod
 import java.util.Locale
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoadCalcPanel(
     survey: PanelSurveyInput,
@@ -72,257 +71,307 @@ fun LoadCalcPanel(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        WorkbenchCard(title = stringResource(R.string.section_site_survey)) {
-            OutlinedTextField(
-                value = survey.projectName,
-                onValueChange = { name -> onUpdateSurvey { it.copy(projectName = name.take(120)) } },
-                label = { Text(text = stringResource(R.string.field_project_name)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_project_name"),
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            OutlinedTextField(
-                value = survey.address,
-                onValueChange = { addr -> onUpdateSurvey { it.copy(address = addr.take(200)) } },
-                label = { Text(text = stringResource(R.string.field_site_address)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_site_address"),
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = survey.calcMethod == CalcMethod.NEC_220_82,
-                    onClick = { onSetCalcMethod(CalcMethod.NEC_220_82) },
-                    label = { Text(text = stringResource(R.string.method_nec_220_82)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_calc_22082"),
-                )
-                FilterChip(
-                    selected = survey.calcMethod == CalcMethod.NEC_220_87,
-                    onClick = { onSetCalcMethod(CalcMethod.NEC_220_87) },
-                    label = { Text(text = stringResource(R.string.method_nec_220_87)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_calc_22087"),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            if (survey.calcMethod == CalcMethod.NEC_220_82) {
-                StepperRow(
-                    label = stringResource(R.string.field_home_sqft),
-                    valueText = "${survey.homeSqFt}",
-                    onDecrement = {
-                        onUpdateSurvey { it.copy(homeSqFt = (it.homeSqFt - 250).coerceAtLeast(400)) }
-                    },
-                    onIncrement = {
-                        onUpdateSurvey { it.copy(homeSqFt = (it.homeSqFt + 250).coerceAtMost(15_000)) }
-                    },
-                    minusTag = "btn_sqft_minus",
-                    plusTag = "btn_sqft_plus",
-                    valueTag = "txt_home_sqft",
-                )
-                StepperRow(
-                    label = stringResource(R.string.field_small_appliance),
-                    valueText = "${survey.smallApplianceCircuits}",
-                    onDecrement = {
-                        onUpdateSurvey {
-                            it.copy(smallApplianceCircuits = (it.smallApplianceCircuits - 1).coerceAtLeast(1))
-                        }
-                    },
-                    onIncrement = {
-                        onUpdateSurvey {
-                            it.copy(smallApplianceCircuits = (it.smallApplianceCircuits + 1).coerceAtMost(8))
-                        }
-                    },
-                    minusTag = "btn_small_app_minus",
-                    plusTag = "btn_small_app_plus",
-                    valueTag = "txt_small_app",
-                )
-                StepperRow(
-                    label = stringResource(R.string.field_hvac_cooling),
-                    valueText = stringResource(R.string.va_format, survey.hvacCoolingVa),
-                    onDecrement = {
-                        onUpdateSurvey { it.copy(hvacCoolingVa = (it.hvacCoolingVa - 1200).coerceAtLeast(0)) }
-                    },
-                    onIncrement = {
-                        onUpdateSurvey { it.copy(hvacCoolingVa = (it.hvacCoolingVa + 1200).coerceAtMost(30_000)) }
-                    },
-                    minusTag = "btn_hvac_minus",
-                    plusTag = "btn_hvac_plus",
-                    valueTag = "txt_hvac_va",
-                )
-                StepperRow(
-                    label = stringResource(R.string.field_electric_heat),
-                    valueText = stringResource(R.string.va_format, survey.electricHeatVa),
-                    onDecrement = {
-                        onUpdateSurvey { it.copy(electricHeatVa = (it.electricHeatVa - 2400).coerceAtLeast(0)) }
-                    },
-                    onIncrement = {
-                        onUpdateSurvey { it.copy(electricHeatVa = (it.electricHeatVa + 2400).coerceAtMost(36_000)) }
-                    },
-                    minusTag = "btn_heat_minus",
-                    plusTag = "btn_heat_plus",
-                    valueTag = "txt_heat_va",
-                )
-            } else {
-                StepperRow(
-                    label = stringResource(R.string.field_peak_kw),
-                    valueText = String.format(Locale.US, "%.1f kW", survey.historicalPeakKw),
-                    onDecrement = {
-                        onUpdateSurvey {
-                            it.copy(historicalPeakKw = (it.historicalPeakKw - 1.0).coerceAtLeast(1.0))
-                        }
-                    },
-                    onIncrement = {
-                        onUpdateSurvey {
-                            it.copy(historicalPeakKw = (it.historicalPeakKw + 1.0).coerceAtMost(150.0))
-                        }
-                    },
-                    minusTag = "btn_peak_kw_minus",
-                    plusTag = "btn_peak_kw_plus",
-                    valueTag = "txt_peak_kw",
-                )
-            }
-        }
-
+        SiteAndMethodCard(
+            survey = survey,
+            onUpdateSurvey = onUpdateSurvey,
+            onSetCalcMethod = onSetCalcMethod,
+        )
         if (survey.calcMethod == CalcMethod.NEC_220_82) {
-            WorkbenchCard(title = stringResource(R.string.section_240v_loads)) {
-                SwitchRow(
-                    label = stringResource(R.string.switch_laundry),
-                    checked = survey.hasLaundryCircuit,
-                    onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasLaundryCircuit = checked) } },
-                    tag = "switch_laundry",
-                )
-                SwitchRow(
-                    label = stringResource(R.string.switch_electric_range),
-                    checked = survey.hasElectricRange,
-                    onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasElectricRange = checked) } },
-                    tag = "switch_range",
-                )
-                SwitchRow(
-                    label = stringResource(R.string.switch_electric_dryer),
-                    checked = survey.hasElectricDryer,
-                    onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasElectricDryer = checked) } },
-                    tag = "switch_dryer",
-                )
-                SwitchRow(
-                    label = stringResource(R.string.switch_water_heater),
-                    checked = survey.hasWaterHeater,
-                    onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasWaterHeater = checked) } },
-                    tag = "switch_water_heater",
-                )
-                SwitchRow(
-                    label = stringResource(R.string.switch_pool_spa),
-                    checked = survey.hasPoolOrSpa,
-                    onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasPoolOrSpa = checked) } },
-                    tag = "switch_pool_spa",
-                )
-            }
+            Appliances240vCard(survey = survey, onUpdateSurvey = onUpdateSurvey)
         }
+        EvseOutputCard(
+            survey = survey,
+            onSetEvseAmperage = onSetEvseAmperage,
+            onToggleEvems = onToggleEvems,
+        )
+        NecBreakdownCard(loadResult = loadResult)
+        SurveyActionRow(onNewSurvey = onNewSurvey, onSaveSurvey = onSaveSurvey)
+    }
+}
 
-        WorkbenchCard(title = stringResource(R.string.section_evse_charger)) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                EvseAmperage.entries.forEach { amp ->
-                    FilterChip(
-                        selected = survey.evseAmperage == amp,
-                        onClick = { onSetEvseAmperage(amp) },
-                        label = {
-                            Text(
-                                text = "${amp.continuousAmps}A",
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                        },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_evse_${amp.continuousAmps}"),
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            SwitchRow(
-                label = stringResource(R.string.switch_evems_load_mgmt),
-                subtitle = stringResource(R.string.evems_subtitle),
-                checked = survey.evemsEnabled,
-                onCheckedChange = { onToggleEvems() },
-                tag = "switch_evems",
-            )
-        }
-
-        WorkbenchCard(title = stringResource(R.string.section_nec_breakdown)) {
-            TelemetryPairRow(
-                label = stringResource(R.string.row_general_subtotal),
-                value = stringResource(R.string.va_format, loadResult.generalSubtotalVa),
-            )
-            TelemetryPairRow(
-                label = stringResource(R.string.row_general_demand),
-                value = stringResource(R.string.va_format, loadResult.generalAfterDemandVa),
-            )
-            TelemetryPairRow(
-                label = stringResource(R.string.row_hvac_largest),
-                value = stringResource(R.string.va_format, loadResult.hvacVa),
-            )
-            TelemetryPairRow(
-                label = stringResource(R.string.row_evse_demand),
-                value = stringResource(R.string.va_format, loadResult.effectiveEvseVa),
-            )
-            HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
-            TelemetryPairRow(
-                label = stringResource(R.string.row_total_calculated),
-                value = "${loadResult.totalCalculatedVa} VA (${String.format(Locale.US, "%.1f", loadResult.totalCalculatedAmps)}A)",
-                emphasize = true,
-            )
-            Text(
-                text = loadResult.necCitation,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SiteAndMethodCard(
+    survey: PanelSurveyInput,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+    onSetCalcMethod: (CalcMethod) -> Unit,
+) {
+    WorkbenchCard(title = stringResource(R.string.section_site_survey)) {
+        OutlinedTextField(
+            value = survey.projectName,
+            onValueChange = { name -> onUpdateSurvey { it.copy(projectName = name.take(120)) } },
+            label = { Text(text = stringResource(R.string.field_project_name)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_project_name"),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = survey.address,
+            onValueChange = { addr -> onUpdateSurvey { it.copy(address = addr.take(200)) } },
+            label = { Text(text = stringResource(R.string.field_site_address)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_site_address"),
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            OutlinedButton(
-                onClick = onNewSurvey,
+            FilterChip(
+                selected = survey.calcMethod == CalcMethod.NEC_220_82,
+                onClick = { onSetCalcMethod(CalcMethod.NEC_220_82) },
+                label = { Text(text = stringResource(R.string.method_nec_220_82)) },
                 modifier = Modifier
-                    .weight(1f)
                     .heightIn(min = 48.dp)
-                    .testTag("btn_new_survey"),
-            ) {
-                Text(
-                    text = stringResource(R.string.action_new_survey),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    .testTag("btn_calc_22082"),
+            )
+            FilterChip(
+                selected = survey.calcMethod == CalcMethod.NEC_220_87,
+                onClick = { onSetCalcMethod(CalcMethod.NEC_220_87) },
+                label = { Text(text = stringResource(R.string.method_nec_220_87)) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_calc_22087"),
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        if (survey.calcMethod == CalcMethod.NEC_220_82) {
+            Nec22082DwellingInputs(survey = survey, onUpdateSurvey = onUpdateSurvey)
+        } else {
+            StepperRow(
+                label = stringResource(R.string.field_peak_kw),
+                valueText = String.format(Locale.US, "%.1f kW", survey.historicalPeakKw),
+                onDecrement = {
+                    onUpdateSurvey {
+                        it.copy(historicalPeakKw = (it.historicalPeakKw - 1.0).coerceAtLeast(1.0))
+                    }
+                },
+                onIncrement = {
+                    onUpdateSurvey {
+                        it.copy(historicalPeakKw = (it.historicalPeakKw + 1.0).coerceAtMost(150.0))
+                    }
+                },
+                minusTag = "btn_peak_kw_minus",
+                plusTag = "btn_peak_kw_plus",
+                valueTag = "txt_peak_kw",
+            )
+        }
+    }
+}
+
+@Composable
+private fun Nec22082DwellingInputs(
+    survey: PanelSurveyInput,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+) {
+    StepperRow(
+        label = stringResource(R.string.field_home_sqft),
+        valueText = "${survey.homeSqFt}",
+        onDecrement = {
+            onUpdateSurvey { it.copy(homeSqFt = (it.homeSqFt - 250).coerceAtLeast(400)) }
+        },
+        onIncrement = {
+            onUpdateSurvey { it.copy(homeSqFt = (it.homeSqFt + 250).coerceAtMost(15_000)) }
+        },
+        minusTag = "btn_sqft_minus",
+        plusTag = "btn_sqft_plus",
+        valueTag = "txt_home_sqft",
+    )
+    StepperRow(
+        label = stringResource(R.string.field_small_appliance),
+        valueText = "${survey.smallApplianceCircuits}",
+        onDecrement = {
+            onUpdateSurvey {
+                it.copy(smallApplianceCircuits = (it.smallApplianceCircuits - 1).coerceAtLeast(1))
+            }
+        },
+        onIncrement = {
+            onUpdateSurvey {
+                it.copy(smallApplianceCircuits = (it.smallApplianceCircuits + 1).coerceAtMost(8))
+            }
+        },
+        minusTag = "btn_small_app_minus",
+        plusTag = "btn_small_app_plus",
+        valueTag = "txt_small_app",
+    )
+    StepperRow(
+        label = stringResource(R.string.field_hvac_cooling),
+        valueText = stringResource(R.string.va_format, survey.hvacCoolingVa),
+        onDecrement = {
+            onUpdateSurvey { it.copy(hvacCoolingVa = (it.hvacCoolingVa - 1200).coerceAtLeast(0)) }
+        },
+        onIncrement = {
+            onUpdateSurvey { it.copy(hvacCoolingVa = (it.hvacCoolingVa + 1200).coerceAtMost(30_000)) }
+        },
+        minusTag = "btn_hvac_minus",
+        plusTag = "btn_hvac_plus",
+        valueTag = "txt_hvac_va",
+    )
+    StepperRow(
+        label = stringResource(R.string.field_electric_heat),
+        valueText = stringResource(R.string.va_format, survey.electricHeatVa),
+        onDecrement = {
+            onUpdateSurvey { it.copy(electricHeatVa = (it.electricHeatVa - 2400).coerceAtLeast(0)) }
+        },
+        onIncrement = {
+            onUpdateSurvey { it.copy(electricHeatVa = (it.electricHeatVa + 2400).coerceAtMost(36_000)) }
+        },
+        minusTag = "btn_heat_minus",
+        plusTag = "btn_heat_plus",
+        valueTag = "txt_heat_va",
+    )
+}
+
+@Composable
+private fun Appliances240vCard(
+    survey: PanelSurveyInput,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+) {
+    WorkbenchCard(title = stringResource(R.string.section_240v_loads)) {
+        SwitchRow(
+            label = stringResource(R.string.switch_laundry),
+            checked = survey.hasLaundryCircuit,
+            onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasLaundryCircuit = checked) } },
+            tag = "switch_laundry",
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_electric_range),
+            checked = survey.hasElectricRange,
+            onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasElectricRange = checked) } },
+            tag = "switch_range",
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_electric_dryer),
+            checked = survey.hasElectricDryer,
+            onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasElectricDryer = checked) } },
+            tag = "switch_dryer",
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_water_heater),
+            checked = survey.hasWaterHeater,
+            onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasWaterHeater = checked) } },
+            tag = "switch_water_heater",
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_pool_spa),
+            checked = survey.hasPoolOrSpa,
+            onCheckedChange = { checked -> onUpdateSurvey { it.copy(hasPoolOrSpa = checked) } },
+            tag = "switch_pool_spa",
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun EvseOutputCard(
+    survey: PanelSurveyInput,
+    onSetEvseAmperage: (EvseAmperage) -> Unit,
+    onToggleEvems: () -> Unit,
+) {
+    WorkbenchCard(title = stringResource(R.string.section_evse_charger)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            EvseAmperage.entries.forEach { amp ->
+                FilterChip(
+                    selected = survey.evseAmperage == amp,
+                    onClick = { onSetEvseAmperage(amp) },
+                    label = {
+                        Text(text = "${amp.continuousAmps}A", style = MaterialTheme.typography.labelLarge)
+                    },
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_evse_${amp.continuousAmps}"),
                 )
             }
-            Button(
-                onClick = onSaveSurvey,
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_save_survey"),
-            ) {
-                Icon(Icons.Rounded.Save, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.action_save_survey),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        SwitchRow(
+            label = stringResource(R.string.switch_evems_load_mgmt),
+            subtitle = stringResource(R.string.evems_subtitle),
+            checked = survey.evemsEnabled,
+            onCheckedChange = { onToggleEvems() },
+            tag = "switch_evems",
+        )
+    }
+}
+
+@Composable
+private fun NecBreakdownCard(loadResult: PanelLoadResult) {
+    val totalAmpsFormatted = String.format(Locale.US, "%.1f", loadResult.totalCalculatedAmps)
+    WorkbenchCard(title = stringResource(R.string.section_nec_breakdown)) {
+        TelemetryPairRow(
+            label = stringResource(R.string.row_general_subtotal),
+            value = stringResource(R.string.va_format, loadResult.generalSubtotalVa),
+        )
+        TelemetryPairRow(
+            label = stringResource(R.string.row_general_demand),
+            value = stringResource(R.string.va_format, loadResult.generalAfterDemandVa),
+        )
+        TelemetryPairRow(
+            label = stringResource(R.string.row_hvac_largest),
+            value = stringResource(R.string.va_format, loadResult.hvacVa),
+        )
+        TelemetryPairRow(
+            label = stringResource(R.string.row_evse_demand),
+            value = stringResource(R.string.va_format, loadResult.effectiveEvseVa),
+        )
+        HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
+        TelemetryPairRow(
+            label = stringResource(R.string.row_total_calculated),
+            value = "${loadResult.totalCalculatedVa} VA (${totalAmpsFormatted}A)",
+            emphasize = true,
+        )
+        Text(
+            text = loadResult.necCitation,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
+@Composable
+private fun SurveyActionRow(
+    onNewSurvey: () -> Unit,
+    onSaveSurvey: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedButton(
+            onClick = onNewSurvey,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_new_survey"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_new_survey),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Button(
+            onClick = onSaveSurvey,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_save_survey"),
+        ) {
+            Icon(Icons.Rounded.Save, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.action_save_survey),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -363,194 +412,204 @@ fun WireAndDropPanel(
                 }
             }
         }
+        ConductorConfigCard(
+            survey = survey,
+            onSetConductorMaterial = onSetConductorMaterial,
+            onSetWiringMethod = onSetWiringMethod,
+            onUpdateSurvey = onUpdateSurvey,
+        )
+        WireTelemetryCard(wireResult = wireResult)
+    }
+}
 
-        WorkbenchCard(title = stringResource(R.string.section_conductor_spec)) {
-            Text(
-                text = stringResource(R.string.label_conductor_material),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ConductorConfigCard(
+    survey: PanelSurveyInput,
+    onSetConductorMaterial: (ConductorMaterial) -> Unit,
+    onSetWiringMethod: (WiringMethod) -> Unit,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+) {
+    WorkbenchCard(title = stringResource(R.string.section_conductor_spec)) {
+        Text(
+            text = stringResource(R.string.label_conductor_material),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            FilterChip(
+                selected = survey.conductorMaterial == ConductorMaterial.COPPER,
+                onClick = { onSetConductorMaterial(ConductorMaterial.COPPER) },
+                label = { Text(text = stringResource(R.string.material_copper)) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_mat_copper"),
             )
-            Spacer(modifier = Modifier.height(6.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = survey.conductorMaterial == ConductorMaterial.COPPER,
-                    onClick = { onSetConductorMaterial(ConductorMaterial.COPPER) },
-                    label = { Text(text = stringResource(R.string.material_copper)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_mat_copper"),
-                )
-                FilterChip(
-                    selected = survey.conductorMaterial == ConductorMaterial.ALUMINUM,
-                    onClick = { onSetConductorMaterial(ConductorMaterial.ALUMINUM) },
-                    label = { Text(text = stringResource(R.string.material_aluminum)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_mat_aluminum"),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = stringResource(R.string.label_wiring_method),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = survey.wiringMethod == WiringMethod.EMT_CONDUIT,
-                    onClick = { onSetWiringMethod(WiringMethod.EMT_CONDUIT) },
-                    label = { Text(text = stringResource(R.string.method_emt)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_method_emt"),
-                )
-                FilterChip(
-                    selected = survey.wiringMethod == WiringMethod.PVC_CONDUIT,
-                    onClick = { onSetWiringMethod(WiringMethod.PVC_CONDUIT) },
-                    label = { Text(text = stringResource(R.string.method_pvc)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_method_pvc"),
-                )
-                FilterChip(
-                    selected = survey.wiringMethod == WiringMethod.NMB_ROMEX,
-                    onClick = { onSetWiringMethod(WiringMethod.NMB_ROMEX) },
-                    label = { Text(text = stringResource(R.string.method_nmb)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_method_nmb"),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            StepperRow(
-                label = stringResource(R.string.field_run_feet),
-                valueText = "${survey.oneWayRunFeet} ft",
-                onDecrement = {
-                    onUpdateSurvey { it.copy(oneWayRunFeet = (it.oneWayRunFeet - 15).coerceAtLeast(5)) }
-                },
-                onIncrement = {
-                    onUpdateSurvey { it.copy(oneWayRunFeet = (it.oneWayRunFeet + 15).coerceAtMost(400)) }
-                },
-                minusTag = "btn_run_minus",
-                plusTag = "btn_run_plus",
-                valueTag = "txt_run_feet",
-            )
-            Slider(
-                value = survey.oneWayRunFeet.toFloat(),
-                onValueChange = { value ->
-                    onUpdateSurvey { it.copy(oneWayRunFeet = value.roundToInt().coerceIn(5, 300)) }
-                },
-                valueRange = 5f..300f,
-                modifier = Modifier.testTag("slider_run_feet"),
-            )
-
-            SwitchRow(
-                label = stringResource(R.string.switch_auto_upsize),
-                checked = survey.autoUpsizeForVoltageDrop,
-                onCheckedChange = { enabled ->
-                    onUpdateSurvey { it.copy(autoUpsizeForVoltageDrop = enabled) }
-                },
-                tag = "switch_auto_upsize",
+            FilterChip(
+                selected = survey.conductorMaterial == ConductorMaterial.ALUMINUM,
+                onClick = { onSetConductorMaterial(ConductorMaterial.ALUMINUM) },
+                label = { Text(text = stringResource(R.string.material_aluminum)) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_mat_aluminum"),
             )
         }
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.label_wiring_method),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Column(
+            FilterChip(
+                selected = survey.wiringMethod == WiringMethod.EMT_CONDUIT,
+                onClick = { onSetWiringMethod(WiringMethod.EMT_CONDUIT) },
+                label = { Text(text = stringResource(R.string.method_emt)) },
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_method_emt"),
+            )
+            FilterChip(
+                selected = survey.wiringMethod == WiringMethod.PVC_CONDUIT,
+                onClick = { onSetWiringMethod(WiringMethod.PVC_CONDUIT) },
+                label = { Text(text = stringResource(R.string.method_pvc)) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_method_pvc"),
+            )
+            FilterChip(
+                selected = survey.wiringMethod == WiringMethod.NMB_ROMEX,
+                onClick = { onSetWiringMethod(WiringMethod.NMB_ROMEX) },
+                label = { Text(text = stringResource(R.string.method_nmb)) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_method_nmb"),
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        StepperRow(
+            label = stringResource(R.string.field_run_feet),
+            valueText = "${survey.oneWayRunFeet} ft",
+            onDecrement = {
+                onUpdateSurvey { it.copy(oneWayRunFeet = (it.oneWayRunFeet - 15).coerceAtLeast(5)) }
+            },
+            onIncrement = {
+                onUpdateSurvey { it.copy(oneWayRunFeet = (it.oneWayRunFeet + 15).coerceAtMost(400)) }
+            },
+            minusTag = "btn_run_minus",
+            plusTag = "btn_run_plus",
+            valueTag = "txt_run_feet",
+        )
+        Slider(
+            value = survey.oneWayRunFeet.toFloat(),
+            onValueChange = { value ->
+                onUpdateSurvey { it.copy(oneWayRunFeet = value.roundToInt().coerceIn(5, 300)) }
+            },
+            valueRange = 5f..300f,
+            modifier = Modifier.testTag("slider_run_feet"),
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_auto_upsize),
+            checked = survey.autoUpsizeForVoltageDrop,
+            onCheckedChange = { enabled ->
+                onUpdateSurvey { it.copy(autoUpsizeForVoltageDrop = enabled) }
+            },
+            tag = "switch_auto_upsize",
+        )
+    }
+}
+
+@Composable
+private fun WireTelemetryCard(wireResult: WireSizingResult) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                Text(
+                    text = wireResult.selectedAwg,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("txt_selected_awg"),
+                )
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (wireResult.meetsNec3Percent) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.errorContainer
+                    },
                 ) {
                     Text(
-                        text = wireResult.selectedAwg,
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("txt_selected_awg"),
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (wireResult.meetsNec3Percent) {
-                            MaterialTheme.colorScheme.primaryContainer
+                        text = if (wireResult.meetsNec3Percent) {
+                            stringResource(R.string.badge_vd_pass)
                         } else {
-                            MaterialTheme.colorScheme.errorContainer
+                            stringResource(R.string.badge_vd_high)
                         },
-                    ) {
-                        Text(
-                            text = if (wireResult.meetsNec3Percent) {
-                                stringResource(R.string.badge_vd_pass)
-                            } else {
-                                stringResource(R.string.badge_vd_high)
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (wireResult.meetsNec3Percent) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onErrorContainer
-                            },
-                            modifier = Modifier
-                                .padding(horizontal = 10.dp, vertical = 5.dp)
-                                .testTag("badge_vd_status"),
-                        )
-                    }
-                }
-
-                if (wireResult.upsizedForVoltageDrop) {
-                    Text(
-                        text = stringResource(R.string.badge_upsized),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.secondary,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (wireResult.meetsNec3Percent) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onErrorContainer
+                        },
+                        modifier = Modifier
+                            .padding(horizontal = 10.dp, vertical = 5.dp)
+                            .testTag("badge_vd_status"),
                     )
                 }
+            }
 
-                TelemetryPairRow(
-                    label = stringResource(R.string.spec_breaker_label),
-                    value = stringResource(R.string.spec_breaker_value, wireResult.requiredBreakerAmps),
-                    valueTag = "txt_required_breaker",
+            if (wireResult.upsizedForVoltageDrop) {
+                Text(
+                    text = stringResource(R.string.badge_upsized),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
                 )
-                TelemetryPairRow(
-                    label = stringResource(R.string.spec_ground_label),
-                    value = wireResult.groundAwg,
-                )
-                TelemetryPairRow(
-                    label = stringResource(R.string.spec_raceway_label),
-                    value = wireResult.conduitTradeSize,
-                )
-                TelemetryPairRow(
-                    label = stringResource(R.string.spec_vdrop_label),
-                    value = stringResource(
-                        R.string.spec_vdrop_value,
-                        wireResult.voltageDropVolts,
-                        wireResult.voltageDropPercent,
-                    ),
-                    valueTag = "txt_vdrop_summary",
-                    emphasize = true,
-                )
+            }
 
-                wireResult.warningNote?.let { note ->
-                    Text(
-                        text = note,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                }
+            TelemetryPairRow(
+                label = stringResource(R.string.spec_breaker_label),
+                value = stringResource(R.string.spec_breaker_value, wireResult.requiredBreakerAmps),
+                valueTag = "txt_required_breaker",
+            )
+            TelemetryPairRow(label = stringResource(R.string.spec_ground_label), value = wireResult.groundAwg)
+            TelemetryPairRow(label = stringResource(R.string.spec_raceway_label), value = wireResult.conduitTradeSize)
+            TelemetryPairRow(
+                label = stringResource(R.string.spec_vdrop_label),
+                value = stringResource(
+                    R.string.spec_vdrop_value,
+                    wireResult.voltageDropVolts,
+                    wireResult.voltageDropPercent,
+                ),
+                valueTag = "txt_vdrop_summary",
+                emphasize = true,
+            )
+
+            wireResult.warningNote?.let { note ->
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
             }
         }
     }
@@ -569,190 +628,215 @@ fun EvBidPanel(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        WorkbenchCard(title = stringResource(R.string.section_bid_inputs)) {
-            StepperRow(
-                label = stringResource(R.string.field_labor_hours),
-                valueText = String.format(Locale.US, "%.1f h", survey.laborHours),
-                onDecrement = {
-                    onUpdateSurvey { it.copy(laborHours = (it.laborHours - 0.5).coerceAtLeast(1.0)) }
-                },
-                onIncrement = {
-                    onUpdateSurvey { it.copy(laborHours = (it.laborHours + 0.5).coerceAtMost(32.0)) }
-                },
-                minusTag = "btn_labor_minus",
-                plusTag = "btn_labor_plus",
-                valueTag = "txt_labor_hours",
-            )
-            StepperRow(
-                label = stringResource(R.string.field_hourly_rate),
-                valueText = stringResource(R.string.currency_format, survey.hourlyLaborRate),
-                onDecrement = {
-                    onUpdateSurvey { it.copy(hourlyLaborRate = (it.hourlyLaborRate - 15.0).coerceAtLeast(45.0)) }
-                },
-                onIncrement = {
-                    onUpdateSurvey { it.copy(hourlyLaborRate = (it.hourlyLaborRate + 15.0).coerceAtMost(350.0)) }
-                },
-                minusTag = "btn_rate_minus",
-                plusTag = "btn_rate_plus",
-                valueTag = "txt_hourly_rate",
-            )
-            StepperRow(
-                label = stringResource(R.string.field_permit_fee),
-                valueText = stringResource(R.string.currency_format, survey.permitFee),
-                onDecrement = {
-                    onUpdateSurvey { it.copy(permitFee = (it.permitFee - 25.0).coerceAtLeast(0.0)) }
-                },
-                onIncrement = {
-                    onUpdateSurvey { it.copy(permitFee = (it.permitFee + 25.0).coerceAtMost(1200.0)) }
-                },
-                minusTag = "btn_permit_minus",
-                plusTag = "btn_permit_plus",
-                valueTag = "txt_permit_fee",
-            )
-            StepperRow(
-                label = stringResource(R.string.field_markup_pct),
-                valueText = "${survey.materialMarkupPercent.roundToInt()}%",
-                onDecrement = {
-                    onUpdateSurvey {
-                        it.copy(materialMarkupPercent = (it.materialMarkupPercent - 5.0).coerceAtLeast(0.0))
-                    }
-                },
-                onIncrement = {
-                    onUpdateSurvey {
-                        it.copy(materialMarkupPercent = (it.materialMarkupPercent + 5.0).coerceAtMost(80.0))
-                    }
-                },
-                minusTag = "btn_markup_minus",
-                plusTag = "btn_markup_plus",
-                valueTag = "txt_markup_pct",
-            )
-            SwitchRow(
-                label = stringResource(R.string.switch_panel_heavy_up),
-                checked = survey.includePanelUpgradeAllowance,
-                onCheckedChange = { checked ->
-                    onUpdateSurvey { it.copy(includePanelUpgradeAllowance = checked) }
-                },
-                tag = "switch_heavy_up",
-            )
-        }
+        BidInputsCard(survey = survey, onUpdateSurvey = onUpdateSurvey)
+        QuoteMatrixCard(bidResult = bidResult)
+        ItemizedBidCard(bidResult = bidResult)
+        BidExportActionRow(
+            isProUnlocked = isProUnlocked,
+            onOpenExport = onOpenExport,
+            onSyncSurvey = onSyncSurvey,
+        )
+    }
+}
 
-        WorkbenchCard(title = stringResource(R.string.section_quote_matrix)) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                bidResult.quoteMatrix.forEach { option ->
-                    val optionLabel = when (option.type) {
-                        QuoteOptionType.HARDWIRED -> stringResource(R.string.quote_hardwired)
-                        QuoteOptionType.NEMA_14_50 -> stringResource(R.string.quote_nema_1450)
-                        QuoteOptionType.EVEMS_MANAGED -> stringResource(R.string.quote_evems)
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
+@Composable
+private fun BidInputsCard(
+    survey: PanelSurveyInput,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+) {
+    WorkbenchCard(title = stringResource(R.string.section_bid_inputs)) {
+        StepperRow(
+            label = stringResource(R.string.field_labor_hours),
+            valueText = String.format(Locale.US, "%.1f h", survey.laborHours),
+            onDecrement = {
+                onUpdateSurvey { it.copy(laborHours = (it.laborHours - 0.5).coerceAtLeast(1.0)) }
+            },
+            onIncrement = {
+                onUpdateSurvey { it.copy(laborHours = (it.laborHours + 0.5).coerceAtMost(32.0)) }
+            },
+            minusTag = "btn_labor_minus",
+            plusTag = "btn_labor_plus",
+            valueTag = "txt_labor_hours",
+        )
+        StepperRow(
+            label = stringResource(R.string.field_hourly_rate),
+            valueText = stringResource(R.string.currency_format, survey.hourlyLaborRate),
+            onDecrement = {
+                onUpdateSurvey { it.copy(hourlyLaborRate = (it.hourlyLaborRate - 15.0).coerceAtLeast(45.0)) }
+            },
+            onIncrement = {
+                onUpdateSurvey { it.copy(hourlyLaborRate = (it.hourlyLaborRate + 15.0).coerceAtMost(350.0)) }
+            },
+            minusTag = "btn_rate_minus",
+            plusTag = "btn_rate_plus",
+            valueTag = "txt_hourly_rate",
+        )
+        StepperRow(
+            label = stringResource(R.string.field_permit_fee),
+            valueText = stringResource(R.string.currency_format, survey.permitFee),
+            onDecrement = {
+                onUpdateSurvey { it.copy(permitFee = (it.permitFee - 25.0).coerceAtLeast(0.0)) }
+            },
+            onIncrement = {
+                onUpdateSurvey { it.copy(permitFee = (it.permitFee + 25.0).coerceAtMost(1200.0)) }
+            },
+            minusTag = "btn_permit_minus",
+            plusTag = "btn_permit_plus",
+            valueTag = "txt_permit_fee",
+        )
+        StepperRow(
+            label = stringResource(R.string.field_markup_pct),
+            valueText = "${survey.materialMarkupPercent.roundToInt()}%",
+            onDecrement = {
+                onUpdateSurvey {
+                    it.copy(materialMarkupPercent = (it.materialMarkupPercent - 5.0).coerceAtLeast(0.0))
+                }
+            },
+            onIncrement = {
+                onUpdateSurvey {
+                    it.copy(materialMarkupPercent = (it.materialMarkupPercent + 5.0).coerceAtMost(80.0))
+                }
+            },
+            minusTag = "btn_markup_minus",
+            plusTag = "btn_markup_plus",
+            valueTag = "txt_markup_pct",
+        )
+        SwitchRow(
+            label = stringResource(R.string.switch_panel_heavy_up),
+            checked = survey.includePanelUpgradeAllowance,
+            onCheckedChange = { checked ->
+                onUpdateSurvey { it.copy(includePanelUpgradeAllowance = checked) }
+            },
+            tag = "switch_heavy_up",
+        )
+    }
+}
+
+@Composable
+private fun QuoteMatrixCard(bidResult: EvBidResult) {
+    WorkbenchCard(title = stringResource(R.string.section_quote_matrix)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            bidResult.quoteMatrix.forEach { option ->
+                val optionLabel = when (option.type) {
+                    QuoteOptionType.HARDWIRED -> stringResource(R.string.quote_hardwired)
+                    QuoteOptionType.NEMA_14_50 -> stringResource(R.string.quote_nema_1450)
+                    QuoteOptionType.EVEMS_MANAGED -> stringResource(R.string.quote_evems)
+                }
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (option.recommended) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                    border = BorderStroke(
+                        width = 1.dp,
                         color = if (option.recommended) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                            MaterialTheme.colorScheme.primary
                         } else {
-                            MaterialTheme.colorScheme.surfaceContainerLow
+                            MaterialTheme.colorScheme.outlineVariant
                         },
-                        border = BorderStroke(
-                            width = 1.dp,
-                            color = if (option.recommended) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outlineVariant
-                            },
-                        ),
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = optionLabel, style = MaterialTheme.typography.titleMedium)
+                            if (option.recommended) {
                                 Text(
-                                    text = optionLabel,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    text = stringResource(R.string.badge_recommended),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
                                 )
-                                if (option.recommended) {
-                                    Text(
-                                        text = stringResource(R.string.badge_recommended),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
                             }
-                            Text(
-                                text = stringResource(R.string.currency_format, option.totalUsd),
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                            )
                         }
+                        Text(
+                            text = stringResource(R.string.currency_format, option.totalUsd),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
             }
         }
+    }
+}
 
-        WorkbenchCard(title = stringResource(R.string.section_itemized_bid)) {
-            bidResult.lineItems.forEach { item ->
-                BidItemRow(item)
-            }
-            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.bid_total_label),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = stringResource(R.string.currency_format, bidResult.totalBidUsd),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.testTag("txt_bid_total"),
-                )
-            }
+@Composable
+private fun ItemizedBidCard(bidResult: EvBidResult) {
+    WorkbenchCard(title = stringResource(R.string.section_itemized_bid)) {
+        bidResult.lineItems.forEach { item ->
+            BidItemRow(item)
         }
-
+        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(
-                onClick = onOpenExport,
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_export_packet"),
-            ) {
-                Icon(Icons.Rounded.Share, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.action_export_share),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
-                onClick = onSyncSurvey,
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_cloud_sync"),
-            ) {
-                Icon(Icons.Rounded.CloudUpload, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = if (isProUnlocked) {
-                        stringResource(R.string.action_cloud_sync)
-                    } else {
-                        "${stringResource(R.string.action_cloud_sync)} (${stringResource(R.string.badge_pro_active)})"
-                    },
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            Text(
+                text = stringResource(R.string.bid_total_label),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = stringResource(R.string.currency_format, bidResult.totalBidUsd),
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("txt_bid_total"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun BidExportActionRow(
+    isProUnlocked: Boolean,
+    onOpenExport: () -> Unit,
+    onSyncSurvey: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Button(
+            onClick = onOpenExport,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_export_packet"),
+        ) {
+            Icon(Icons.Rounded.Share, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.action_export_share),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onSyncSurvey,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_cloud_sync"),
+        ) {
+            Icon(Icons.Rounded.CloudUpload, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = if (isProUnlocked) {
+                    stringResource(R.string.action_cloud_sync)
+                } else {
+                    "${stringResource(R.string.action_cloud_sync)} (${stringResource(R.string.badge_pro_active)})"
+                },
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

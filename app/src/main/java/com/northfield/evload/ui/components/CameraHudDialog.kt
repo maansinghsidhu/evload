@@ -57,7 +57,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -70,6 +69,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.northfield.evload.R
 import com.northfield.evload.ui.theme.BrandGaugeDarkBg
 import com.northfield.evload.ui.theme.BrandVoltGreen
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -80,7 +80,6 @@ fun CameraHudModalSheet(
     onAnalyzeBitmap: (Bitmap?) -> Unit,
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -128,223 +127,253 @@ fun CameraHudModalSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .testTag("sheet_camera_hud"),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.camera_hud_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_camera_hud"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.cd_close),
-                    )
-                }
-            }
-
+            CameraHudHeader(onDismiss = onDismiss)
             Text(
                 text = stringResource(R.string.camera_hud_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             Spacer(modifier = Modifier.height(12.dp))
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(220.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(BrandGaugeDarkBg),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (hasCameraPermission && !cameraError) {
-                    AndroidView(
-                        modifier = Modifier.fillMaxSize(),
-                        factory = { ctx ->
-                            val previewView = PreviewView(ctx)
-                            val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
-                            cameraProviderFuture.addListener(
-                                {
-                                    runCatching {
-                                        val cameraProvider = cameraProviderFuture.get()
-                                        val preview = Preview.Builder().build().also {
-                                            it.surfaceProvider = previewView.surfaceProvider
-                                        }
-                                        val capture = ImageCapture.Builder()
-                                            .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                                            .build()
-                                        imageCapture = capture
-                                        cameraProvider.unbindAll()
-                                        cameraProvider.bindToLifecycle(
-                                            lifecycleOwner,
-                                            CameraSelector.DEFAULT_BACK_CAMERA,
-                                            preview,
-                                            capture,
-                                        )
-                                    }.onFailure {
-                                        cameraError = true
-                                    }
-                                },
-                                ContextCompat.getMainExecutor(ctx),
-                            )
-                            previewView
-                        },
-                    )
-                } else {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier.padding(16.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.CameraAlt,
-                            contentDescription = null,
-                            tint = BrandVoltGreen,
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        if (!hasCameraPermission) {
-                            OutlinedButton(
-                                onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_grant_camera"),
-                            ) {
-                                Text(text = stringResource(R.string.action_grant_camera))
-                            }
-                        }
-                    }
-                }
-
-                // HUD reticle overlay
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val padX = size.width * 0.14f
-                    val padY = size.height * 0.16f
-                    val corner = 24.dp.toPx()
-                    val stroke = Stroke(width = 2.5.dp.toPx())
-                    val left = padX
-                    val top = padY
-                    val right = size.width - padX
-                    val bottom = size.height - padY
-
-                    // Top-left
-                    drawLine(BrandVoltGreen, Offset(left, top + corner), Offset(left, top), stroke.width)
-                    drawLine(BrandVoltGreen, Offset(left, top), Offset(left + corner, top), stroke.width)
-                    // Top-right
-                    drawLine(BrandVoltGreen, Offset(right - corner, top), Offset(right, top), stroke.width)
-                    drawLine(BrandVoltGreen, Offset(right, top), Offset(right, top + corner), stroke.width)
-                    // Bottom-left
-                    drawLine(BrandVoltGreen, Offset(left, bottom - corner), Offset(left, bottom), stroke.width)
-                    drawLine(BrandVoltGreen, Offset(left, bottom), Offset(left + corner, bottom), stroke.width)
-                    // Bottom-right
-                    drawLine(BrandVoltGreen, Offset(right - corner, bottom), Offset(right, bottom), stroke.width)
-                    drawLine(BrandVoltGreen, Offset(right, bottom), Offset(right, bottom - corner), stroke.width)
-                }
-
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 10.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color.Black.copy(alpha = 0.65f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.camera_reticle_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = BrandVoltGreen,
-                    )
-                }
-            }
-
+            CameraPreviewViewport(
+                hasCameraPermission = hasCameraPermission,
+                cameraError = cameraError,
+                onCameraError = { cameraError = true },
+                onImageCaptureReady = { imageCapture = it },
+                onRequestPermission = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+            )
             Spacer(modifier = Modifier.height(14.dp))
-
-            if (isAnalyzing) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(R.string.camera_analyzing),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    if (hasCameraPermission && !cameraError && imageCapture != null) {
-                        Button(
-                            onClick = {
-                                val capture = imageCapture ?: return@Button
-                                capture.takePicture(
-                                    captureExecutor,
-                                    object : ImageCapture.OnImageCapturedCallback() {
-                                        override fun onCaptureSuccess(image: ImageProxy) {
-                                            val bitmap = runCatching { image.toBitmap() }.getOrNull()
-                                            image.close()
-                                            onAnalyzeBitmap(bitmap)
-                                        }
-
-                                        override fun onError(exception: ImageCaptureException) {
-                                            onAnalyzeBitmap(null)
-                                        }
-                                    },
-                                )
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_capture_analyze"),
-                        ) {
-                            Icon(Icons.Rounded.CameraAlt, contentDescription = null)
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = stringResource(R.string.action_capture_analyze))
-                        }
-                    }
-
-                    OutlinedButton(
-                        onClick = { galleryLauncher.launch("image/*") },
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_import_bill_photo"),
-                    ) {
-                        Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = stringResource(R.string.action_import_bill_photo))
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Button(
-                    onClick = { onAnalyzeBitmap(null) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_sample_ai_scan"),
-                ) {
-                    Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.action_sample_ai_scan))
-                }
-            }
-
+            CameraHudActions(
+                isAnalyzing = isAnalyzing,
+                canCapture = hasCameraPermission && !cameraError && imageCapture != null,
+                onCapture = {
+                    capturePhotoBitmap(imageCapture, captureExecutor, onAnalyzeBitmap)
+                },
+                onImportPhoto = { galleryLauncher.launch("image/*") },
+                onSampleScan = { onAnalyzeBitmap(null) },
+            )
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
+}
+
+@Composable
+private fun CameraHudHeader(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.camera_hud_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier.testTag("btn_close_camera_hud"),
+        ) {
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
+        }
+    }
+}
+
+@Composable
+private fun CameraPreviewViewport(
+    hasCameraPermission: Boolean,
+    cameraError: Boolean,
+    onCameraError: () -> Unit,
+    onImageCaptureReady: (ImageCapture) -> Unit,
+    onRequestPermission: () -> Unit,
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(220.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(BrandGaugeDarkBg),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (hasCameraPermission && !cameraError) {
+            AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { ctx ->
+                    val previewView = PreviewView(ctx)
+                    val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
+                    cameraProviderFuture.addListener(
+                        {
+                            runCatching {
+                                val cameraProvider = cameraProviderFuture.get()
+                                val preview = Preview.Builder().build().also {
+                                    it.surfaceProvider = previewView.surfaceProvider
+                                }
+                                val capture = ImageCapture.Builder()
+                                    .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                                    .build()
+                                onImageCaptureReady(capture)
+                                cameraProvider.unbindAll()
+                                cameraProvider.bindToLifecycle(
+                                    lifecycleOwner,
+                                    CameraSelector.DEFAULT_BACK_CAMERA,
+                                    preview,
+                                    capture,
+                                )
+                            }.onFailure { onCameraError() }
+                        },
+                        ContextCompat.getMainExecutor(ctx),
+                    )
+                    previewView
+                },
+            )
+        } else {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.padding(16.dp),
+            ) {
+                Icon(Icons.Rounded.CameraAlt, contentDescription = null, tint = BrandVoltGreen)
+                Spacer(modifier = Modifier.height(8.dp))
+                if (!hasCameraPermission) {
+                    OutlinedButton(
+                        onClick = onRequestPermission,
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_grant_camera"),
+                    ) {
+                        Text(text = stringResource(R.string.action_grant_camera))
+                    }
+                }
+            }
+        }
+
+        CameraReticleOverlay()
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 10.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color.Black.copy(alpha = 0.65f))
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.camera_reticle_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = BrandVoltGreen,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CameraReticleOverlay() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val padX = size.width * 0.14f
+        val padY = size.height * 0.16f
+        val corner = 24.dp.toPx()
+        val strokeWidth = 2.5.dp.toPx()
+        val left = padX
+        val top = padY
+        val right = size.width - padX
+        val bottom = size.height - padY
+
+        drawLine(BrandVoltGreen, Offset(left, top + corner), Offset(left, top), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(left, top), Offset(left + corner, top), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(right - corner, top), Offset(right, top), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(right, top), Offset(right, top + corner), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(left, bottom - corner), Offset(left, bottom), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(left, bottom), Offset(left + corner, bottom), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(right - corner, bottom), Offset(right, bottom), strokeWidth)
+        drawLine(BrandVoltGreen, Offset(right, bottom), Offset(right, bottom - corner), strokeWidth)
+    }
+}
+
+@Composable
+private fun CameraHudActions(
+    isAnalyzing: Boolean,
+    canCapture: Boolean,
+    onCapture: () -> Unit,
+    onImportPhoto: () -> Unit,
+    onSampleScan: () -> Unit,
+) {
+    if (isAnalyzing) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            CircularProgressIndicator()
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(text = stringResource(R.string.camera_analyzing), style = MaterialTheme.typography.bodyMedium)
+        }
+        return
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (canCapture) {
+            Button(
+                onClick = onCapture,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_capture_analyze"),
+            ) {
+                Icon(Icons.Rounded.CameraAlt, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(R.string.action_capture_analyze))
+            }
+        }
+        OutlinedButton(
+            onClick = onImportPhoto,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_import_bill_photo"),
+        ) {
+            Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = stringResource(R.string.action_import_bill_photo))
+        }
+    }
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Button(
+        onClick = onSampleScan,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_sample_ai_scan"),
+    ) {
+        Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.action_sample_ai_scan))
+    }
+}
+
+private fun capturePhotoBitmap(
+    capture: ImageCapture?,
+    executor: ExecutorService,
+    onResult: (Bitmap?) -> Unit,
+) {
+    val activeCapture = capture ?: return
+    activeCapture.takePicture(
+        executor,
+        object : ImageCapture.OnImageCapturedCallback() {
+            override fun onCaptureSuccess(image: ImageProxy) {
+                val bitmap = runCatching { image.toBitmap() }.getOrNull()
+                image.close()
+                onResult(bitmap)
+            }
+
+            override fun onError(exception: ImageCaptureException) {
+                onResult(null)
+            }
+        },
+    )
 }

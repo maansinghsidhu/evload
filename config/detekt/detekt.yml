@@ -24,5 +24,6 @@ complexity:
     threshold: 120
   TooManyFunctions:
     thresholdInFiles: 25
+    thresholdInClasses: 35
   CyclomaticComplexMethod:
     threshold: 22

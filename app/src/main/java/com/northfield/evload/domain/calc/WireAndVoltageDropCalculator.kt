@@ -42,78 +42,103 @@ object WireAndVoltageDropCalculator {
         val runFeet = input.oneWayRunFeet.coerceIn(1, 500)
 
         val effectiveMethod = input.wiringMethod
-        val effectiveMaterial = if (effectiveMethod == WiringMethod.NMB_ROMEX) {
-            ConductorMaterial.COPPER
-        } else {
-            input.conductorMaterial
-        }
+        val effectiveMaterial = resolveMaterial(effectiveMethod, input.conductorMaterial)
+        val warningNote = buildWarningNote(input.wiringMethod, input.conductorMaterial)
 
-        val warningNote = if (
-            input.wiringMethod == WiringMethod.NMB_ROMEX &&
-            input.conductorMaterial == ConductorMaterial.ALUMINUM
-        ) {
-            "NM-B branch circuits require Copper conductors; switched to Copper."
-        } else {
-            null
-        }
-
-        fun ampacityOf(spec: ConductorSpec): Int = when {
-            effectiveMaterial == ConductorMaterial.ALUMINUM -> spec.aluminum75Amp
-            effectiveMethod == WiringMethod.NMB_ROMEX -> spec.copper60Amp
-            else -> spec.copper75Amp
-        }
-
-        val minIndex = conductorTable.indexOfFirst { ampacityOf(it) >= requiredBreakerAmps }
-            .takeIf { it >= 0 } ?: (conductorTable.lastIndex)
+        val minIndex = conductorTable.indexOfFirst {
+            ampacityOf(it, effectiveMaterial, effectiveMethod) >= requiredBreakerAmps
+        }.takeIf { it >= 0 } ?: conductorTable.lastIndex
 
         val kFactor = if (effectiveMaterial == ConductorMaterial.COPPER) COPPER_K else ALUMINUM_K
+        val selectedIndex = selectConductorIndex(
+            minIndex = minIndex,
+            autoUpsize = input.autoUpsizeForVoltageDrop,
+            kFactor = kFactor,
+            evseAmps = evseAmps,
+            runFeet = runFeet,
+        )
 
-        fun voltageDropVolts(spec: ConductorSpec): Double {
-            return (2.0 * kFactor * evseAmps.toDouble() * runFeet.toDouble()) / spec.circularMils
-        }
-
-        var selectedIndex = minIndex
-        if (input.autoUpsizeForVoltageDrop) {
-            while (selectedIndex < conductorTable.lastIndex) {
-                val vdPct = (voltageDropVolts(conductorTable[selectedIndex]) / VOLTAGE_240) * 100.0
-                if (vdPct <= MAX_RECOMMENDED_VD_PERCENT) break
-                selectedIndex++
-            }
-        }
-
-        val minSpec = conductorTable[minIndex]
         val selectedSpec = conductorTable[selectedIndex]
-        val vdVolts = voltageDropVolts(selectedSpec)
+        val vdVolts = voltageDropVolts(selectedSpec, kFactor, evseAmps, runFeet)
         val vdPercent = (vdVolts / VOLTAGE_240) * 100.0
-
-        val groundAwg = when {
-            requiredBreakerAmps <= 20 -> if (effectiveMaterial == ConductorMaterial.COPPER) "12 AWG" else "10 AWG"
-            requiredBreakerAmps <= 60 -> if (effectiveMaterial == ConductorMaterial.COPPER) "10 AWG" else "8 AWG"
-            else -> if (effectiveMaterial == ConductorMaterial.COPPER) "8 AWG" else "6 AWG"
-        }
-
-        val conduitTradeSize = if (effectiveMethod == WiringMethod.NMB_ROMEX) {
-            "NM-B Cable"
-        } else {
-            selectedSpec.conduitSize
-        }
 
         return WireSizingResult(
             evseAmps = evseAmps,
             requiredBreakerAmps = requiredBreakerAmps,
-            minAmpacityAwg = minSpec.awg,
+            minAmpacityAwg = conductorTable[minIndex].awg,
             selectedAwg = selectedSpec.awg,
             upsizedForVoltageDrop = selectedIndex > minIndex,
-            groundAwg = groundAwg,
-            conduitTradeSize = conduitTradeSize,
+            groundAwg = computeGroundAwg(requiredBreakerAmps, effectiveMaterial),
+            conduitTradeSize = if (effectiveMethod == WiringMethod.NMB_ROMEX) {
+                "NM-B Cable"
+            } else {
+                selectedSpec.conduitSize
+            },
             conductorMaterial = effectiveMaterial,
             wiringMethod = effectiveMethod,
             oneWayRunFeet = runFeet,
             voltageDropVolts = vdVolts,
             voltageDropPercent = vdPercent,
             meetsNec3Percent = vdPercent <= MAX_RECOMMENDED_VD_PERCENT,
-            ampacityRatingAmps = ampacityOf(selectedSpec),
+            ampacityRatingAmps = ampacityOf(selectedSpec, effectiveMaterial, effectiveMethod),
             warningNote = warningNote,
         )
+    }
+
+    private fun resolveMaterial(
+        method: WiringMethod,
+        requested: ConductorMaterial,
+    ): ConductorMaterial = if (method == WiringMethod.NMB_ROMEX) ConductorMaterial.COPPER else requested
+
+    private fun buildWarningNote(
+        method: WiringMethod,
+        requested: ConductorMaterial,
+    ): String? = if (method == WiringMethod.NMB_ROMEX && requested == ConductorMaterial.ALUMINUM) {
+        "NM-B branch circuits require Copper conductors; switched to Copper."
+    } else {
+        null
+    }
+
+    private fun ampacityOf(
+        spec: ConductorSpec,
+        material: ConductorMaterial,
+        method: WiringMethod,
+    ): Int = when {
+        material == ConductorMaterial.ALUMINUM -> spec.aluminum75Amp
+        method == WiringMethod.NMB_ROMEX -> spec.copper60Amp
+        else -> spec.copper75Amp
+    }
+
+    private fun voltageDropVolts(
+        spec: ConductorSpec,
+        kFactor: Double,
+        evseAmps: Int,
+        runFeet: Int,
+    ): Double = (2.0 * kFactor * evseAmps.toDouble() * runFeet.toDouble()) / spec.circularMils
+
+    private fun selectConductorIndex(
+        minIndex: Int,
+        autoUpsize: Boolean,
+        kFactor: Double,
+        evseAmps: Int,
+        runFeet: Int,
+    ): Int {
+        var idx = minIndex
+        if (!autoUpsize) return idx
+        while (idx < conductorTable.lastIndex) {
+            val vdPct = (voltageDropVolts(conductorTable[idx], kFactor, evseAmps, runFeet) / VOLTAGE_240) * 100.0
+            if (vdPct <= MAX_RECOMMENDED_VD_PERCENT) break
+            idx++
+        }
+        return idx
+    }
+
+    private fun computeGroundAwg(
+        requiredBreakerAmps: Int,
+        material: ConductorMaterial,
+    ): String = when {
+        requiredBreakerAmps <= 20 -> if (material == ConductorMaterial.COPPER) "12 AWG" else "10 AWG"
+        requiredBreakerAmps <= 60 -> if (material == ConductorMaterial.COPPER) "10 AWG" else "8 AWG"
+        else -> if (material == ConductorMaterial.COPPER) "8 AWG" else "6 AWG"
     }
 }

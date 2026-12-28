@@ -90,50 +90,18 @@ fun PaywallModalSheet(
                 .testTag("sheet_paywall"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.paywall_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_paywall"),
-                ) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
-                }
-            }
+            SheetHeader(
+                title = stringResource(R.string.paywall_title),
+                closeTag = "btn_close_paywall",
+                onDismiss = onDismiss,
+            )
             Text(
                 text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
-            listOf(
-                R.string.paywall_feat_ai,
-                R.string.paywall_feat_pdf,
-                R.string.paywall_feat_sync,
-                R.string.paywall_feat_unlimited,
-            ).forEach { resId ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(text = stringResource(resId), style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-
+            PaywallFeatureList()
             Spacer(modifier = Modifier.height(4.dp))
-
             SkuPlanButton(
                 title = stringResource(R.string.plan_yearly_title),
                 price = billingState.formattedPrices[BillingSku.YEARLY] ?: BillingSku.YEARLY.fallbackPrice,
@@ -158,7 +126,6 @@ fun PaywallModalSheet(
                 onClick = { activity?.let { onPurchaseSku(it, BillingSku.LIFETIME) } },
                 tag = "btn_buy_lifetime",
             )
-
             TextButton(
                 onClick = onRestorePurchases,
                 modifier = Modifier
@@ -169,6 +136,28 @@ fun PaywallModalSheet(
                 Text(text = stringResource(R.string.action_restore_purchases))
             }
             Spacer(modifier = Modifier.height(10.dp))
+        }
+    }
+}
+
+@Composable
+private fun PaywallFeatureList() {
+    listOf(
+        R.string.paywall_feat_ai,
+        R.string.paywall_feat_pdf,
+        R.string.paywall_feat_sync,
+        R.string.paywall_feat_unlimited,
+    ).forEach { resId ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.CheckCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = stringResource(resId), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -221,7 +210,7 @@ private fun SkuPlanButton(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsModalSheet(
     preferences: EvLoadPreferences,
@@ -234,8 +223,6 @@ fun SettingsModalSheet(
     onSignOut: () -> Unit,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
-
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -247,146 +234,23 @@ fun SettingsModalSheet(
                 .testTag("sheet_settings"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_settings"),
-                ) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.settings_appearance),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            SheetHeader(
+                title = stringResource(R.string.settings_title),
+                closeTag = "btn_close_settings",
+                onDismiss = onDismiss,
             )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = preferences.themeMode == ThemeMode.SYSTEM,
-                    onClick = { onSetThemeMode(ThemeMode.SYSTEM) },
-                    label = { Text(text = stringResource(R.string.theme_system)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_theme_system"),
-                )
-                FilterChip(
-                    selected = preferences.themeMode == ThemeMode.LIGHT,
-                    onClick = { onSetThemeMode(ThemeMode.LIGHT) },
-                    label = { Text(text = stringResource(R.string.theme_light)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_theme_light"),
-                )
-                FilterChip(
-                    selected = preferences.themeMode == ThemeMode.DARK,
-                    onClick = { onSetThemeMode(ThemeMode.DARK) },
-                    label = { Text(text = stringResource(R.string.theme_dark)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_theme_dark"),
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_dynamic_color),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = preferences.useDynamicColor,
-                    onCheckedChange = onSetDynamicColor,
-                    modifier = Modifier.testTag("switch_dynamic_color"),
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_desc),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                Switch(
-                    checked = preferences.debugProPreview,
-                    onCheckedChange = onSetDebugProPreview,
-                    modifier = Modifier.testTag("switch_pro_preview"),
-                )
-            }
-
+            SettingsAppearanceSection(
+                preferences = preferences,
+                onSetThemeMode = onSetThemeMode,
+                onSetDynamicColor = onSetDynamicColor,
+                onSetDebugProPreview = onSetDebugProPreview,
+            )
             HorizontalDivider()
-
-            Text(
-                text = stringResource(R.string.settings_cloud_section),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            SettingsCloudSection(
+                cloudSyncState = cloudSyncState,
+                onSignInGoogle = onSignInGoogle,
+                onSignOut = onSignOut,
             )
-            if (cloudSyncState.signedInUid != null) {
-                Text(
-                    text = stringResource(
-                        R.string.settings_signed_in_as,
-                        cloudSyncState.signedInEmail ?: cloudSyncState.signedInUid,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                OutlinedButton(
-                    onClick = onSignOut,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_sign_out"),
-                ) {
-                    Text(text = stringResource(R.string.action_sign_out))
-                }
-            } else {
-                Text(
-                    text = stringResource(R.string.settings_offline_local),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(
-                    onClick = { activity?.let(onSignInGoogle) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_google_sign_in"),
-                ) {
-                    Text(text = stringResource(R.string.action_google_sign_in))
-                }
-            }
-
             TextButton(
                 onClick = {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL))
@@ -400,6 +264,141 @@ fun SettingsModalSheet(
                 Text(text = stringResource(R.string.action_privacy_policy))
             }
             Spacer(modifier = Modifier.height(10.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SettingsAppearanceSection(
+    preferences: EvLoadPreferences,
+    onSetThemeMode: (ThemeMode) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSetDebugProPreview: (Boolean) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.settings_appearance),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        FilterChip(
+            selected = preferences.themeMode == ThemeMode.SYSTEM,
+            onClick = { onSetThemeMode(ThemeMode.SYSTEM) },
+            label = { Text(text = stringResource(R.string.theme_system)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_theme_system"),
+        )
+        FilterChip(
+            selected = preferences.themeMode == ThemeMode.LIGHT,
+            onClick = { onSetThemeMode(ThemeMode.LIGHT) },
+            label = { Text(text = stringResource(R.string.theme_light)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_theme_light"),
+        )
+        FilterChip(
+            selected = preferences.themeMode == ThemeMode.DARK,
+            onClick = { onSetThemeMode(ThemeMode.DARK) },
+            label = { Text(text = stringResource(R.string.theme_dark)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_theme_dark"),
+        )
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.settings_dynamic_color),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = preferences.useDynamicColor,
+            onCheckedChange = onSetDynamicColor,
+            modifier = Modifier.testTag("switch_dynamic_color"),
+        )
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.settings_pro_preview),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+            )
+            Text(
+                text = stringResource(R.string.settings_pro_preview_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Switch(
+            checked = preferences.debugProPreview,
+            onCheckedChange = onSetDebugProPreview,
+            modifier = Modifier.testTag("switch_pro_preview"),
+        )
+    }
+}
+
+@Composable
+private fun SettingsCloudSection(
+    cloudSyncState: CloudSyncState,
+    onSignInGoogle: (Activity) -> Unit,
+    onSignOut: () -> Unit,
+) {
+    val activity = LocalContext.current as? Activity
+    Text(
+        text = stringResource(R.string.settings_cloud_section),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    if (cloudSyncState.signedInUid != null) {
+        Text(
+            text = stringResource(
+                R.string.settings_signed_in_as,
+                cloudSyncState.signedInEmail ?: cloudSyncState.signedInUid,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        OutlinedButton(
+            onClick = onSignOut,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .testTag("btn_sign_out"),
+        ) {
+            Text(text = stringResource(R.string.action_sign_out))
+        }
+    } else {
+        Text(
+            text = stringResource(R.string.settings_offline_local),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = { activity?.let(onSignInGoogle) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .testTag("btn_google_sign_in"),
+        ) {
+            Text(text = stringResource(R.string.action_google_sign_in))
         }
     }
 }
@@ -425,24 +424,11 @@ fun SavedSurveysModalSheet(
                 .testTag("sheet_saved_surveys"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.saved_surveys_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_saved_surveys"),
-                ) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
-                }
-            }
-
+            SheetHeader(
+                title = stringResource(R.string.saved_surveys_title),
+                closeTag = "btn_close_saved_surveys",
+                onDismiss = onDismiss,
+            )
             if (!isProUnlocked) {
                 Text(
                     text = stringResource(R.string.free_limit_banner),
@@ -450,7 +436,6 @@ fun SavedSurveysModalSheet(
                     color = MaterialTheme.colorScheme.secondary,
                 )
             }
-
             if (surveys.isEmpty()) {
                 Text(
                     text = stringResource(R.string.saved_surveys_empty),
@@ -459,41 +444,13 @@ fun SavedSurveysModalSheet(
                 )
             } else {
                 surveys.forEach { survey ->
-                    Surface(
-                        onClick = { onSelectSurvey(survey) },
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(text = survey.projectName, style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    text = "${survey.serviceRating.amps}A · ${survey.evseAmperage.continuousAmps}A EVSE · ${survey.oneWayRunFeet} ft",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            IconButton(
-                                onClick = { onDeleteSurvey(survey.id) },
-                                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
-                            ) {
-                                Icon(
-                                    Icons.Rounded.Delete,
-                                    contentDescription = stringResource(R.string.cd_delete_survey),
-                                )
-                            }
-                        }
-                    }
+                    SavedSurveyRow(
+                        survey = survey,
+                        onSelect = { onSelectSurvey(survey) },
+                        onDelete = { onDeleteSurvey(survey.id) },
+                    )
                 }
             }
-
             Button(
                 onClick = {
                     onDismiss()
@@ -510,6 +467,45 @@ fun SavedSurveysModalSheet(
     }
 }
 
+@Composable
+private fun SavedSurveyRow(
+    survey: PanelSurveyInput,
+    onSelect: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val summary = "${survey.serviceRating.amps}A · " +
+        "${survey.evseAmperage.continuousAmps}A EVSE · ${survey.oneWayRunFeet} ft"
+    Surface(
+        onClick = onSelect,
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = survey.projectName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = summary,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+            ) {
+                Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.cd_delete_survey))
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ExportModalSheet(
@@ -521,10 +517,7 @@ fun ExportModalSheet(
     onImportJson: (String) -> Unit,
     onShowMessage: (String) -> Unit,
 ) {
-    val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
     var importText by rememberSaveable { mutableStateOf("") }
-    val copiedMsg = stringResource(R.string.copied_to_clipboard)
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -537,99 +530,18 @@ fun ExportModalSheet(
                 .testTag("sheet_export"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.export_sheet_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_export"),
-                ) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
-                }
-            }
-
-            Button(
-                onClick = {
-                    clipboard.setText(AnnotatedString(permitSummaryText))
-                    onShowMessage(copiedMsg)
-                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, currentSurvey.projectName)
-                        putExtra(Intent.EXTRA_TEXT, permitSummaryText)
-                    }
-                    runCatching { context.startActivity(Intent.createChooser(sendIntent, currentSurvey.projectName)) }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_share_text"),
-            ) {
-                Icon(Icons.Rounded.Description, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(R.string.action_share_text))
-            }
-
-            OutlinedButton(
-                onClick = {
-                    clipboard.setText(AnnotatedString(csvText))
-                    onShowMessage(copiedMsg)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_share_csv"),
-            ) {
-                Icon(Icons.Rounded.TableChart, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(R.string.action_share_csv))
-            }
-
-            OutlinedButton(
-                onClick = {
-                    onGeneratePdf { file ->
-                        val uri = FileProvider.getUriForFile(
-                            context,
-                            "${context.packageName}.fileprovider",
-                            file,
-                        )
-                        val pdfIntent = Intent(Intent.ACTION_SEND).apply {
-                            type = "application/pdf"
-                            putExtra(Intent.EXTRA_STREAM, uri)
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        runCatching { context.startActivity(Intent.createChooser(pdfIntent, file.name)) }
-                    }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_generate_pdf"),
-            ) {
-                Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(R.string.action_generate_pdf))
-            }
-
-            OutlinedButton(
-                onClick = {
-                    clipboard.setText(AnnotatedString(ExportFormatter.toSurveyJson(currentSurvey)))
-                    onShowMessage(copiedMsg)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_copy_json"),
-            ) {
-                Text(text = stringResource(R.string.action_copy_json))
-            }
-
+            SheetHeader(
+                title = stringResource(R.string.export_sheet_title),
+                closeTag = "btn_close_export",
+                onDismiss = onDismiss,
+            )
+            ExportShareButtons(
+                currentSurvey = currentSurvey,
+                permitSummaryText = permitSummaryText,
+                csvText = csvText,
+                onGeneratePdf = onGeneratePdf,
+                onShowMessage = onShowMessage,
+            )
             OutlinedTextField(
                 value = importText,
                 onValueChange = { importText = it },
@@ -639,7 +551,6 @@ fun ExportModalSheet(
                     .fillMaxWidth()
                     .testTag("input_import_json"),
             )
-
             OutlinedButton(
                 onClick = { onImportJson(importText) },
                 enabled = importText.isNotBlank(),
@@ -651,6 +562,115 @@ fun ExportModalSheet(
                 Text(text = stringResource(R.string.action_import_json))
             }
             Spacer(modifier = Modifier.height(10.dp))
+        }
+    }
+}
+
+@Composable
+private fun ExportShareButtons(
+    currentSurvey: PanelSurveyInput,
+    permitSummaryText: String,
+    csvText: String,
+    onGeneratePdf: ((File) -> Unit) -> Unit,
+    onShowMessage: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val copiedMsg = stringResource(R.string.copied_to_clipboard)
+
+    Button(
+        onClick = {
+            clipboard.setText(AnnotatedString(permitSummaryText))
+            onShowMessage(copiedMsg)
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, currentSurvey.projectName)
+                putExtra(Intent.EXTRA_TEXT, permitSummaryText)
+            }
+            runCatching { context.startActivity(Intent.createChooser(sendIntent, currentSurvey.projectName)) }
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_share_text"),
+    ) {
+        Icon(Icons.Rounded.Description, contentDescription = null)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.action_share_text))
+    }
+
+    OutlinedButton(
+        onClick = {
+            clipboard.setText(AnnotatedString(csvText))
+            onShowMessage(copiedMsg)
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_share_csv"),
+    ) {
+        Icon(Icons.Rounded.TableChart, contentDescription = null)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.action_share_csv))
+    }
+
+    OutlinedButton(
+        onClick = {
+            onGeneratePdf { file ->
+                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                val pdfIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "application/pdf"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                runCatching { context.startActivity(Intent.createChooser(pdfIntent, file.name)) }
+            }
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_generate_pdf"),
+    ) {
+        Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.action_generate_pdf))
+    }
+
+    OutlinedButton(
+        onClick = {
+            clipboard.setText(AnnotatedString(ExportFormatter.toSurveyJson(currentSurvey)))
+            onShowMessage(copiedMsg)
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_copy_json"),
+    ) {
+        Text(text = stringResource(R.string.action_copy_json))
+    }
+}
+
+@Composable
+private fun SheetHeader(
+    title: String,
+    closeTag: String,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier.testTag(closeTag),
+        ) {
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close))
         }
     }
 }

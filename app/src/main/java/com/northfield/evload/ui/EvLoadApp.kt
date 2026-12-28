@@ -1,5 +1,7 @@
 package com.northfield.evload.ui
 
+import android.app.Activity
+import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -38,7 +39,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -53,6 +53,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.evload.R
+import com.northfield.evload.data.billing.BillingSku
+import com.northfield.evload.data.prefs.ThemeMode
+import com.northfield.evload.domain.model.CalcMethod
+import com.northfield.evload.domain.model.ConductorMaterial
+import com.northfield.evload.domain.model.EvseAmperage
+import com.northfield.evload.domain.model.PanelSurveyInput
+import com.northfield.evload.domain.model.ServiceRating
+import com.northfield.evload.domain.model.WiringMethod
 import com.northfield.evload.domain.model.WorkbenchMode
 import com.northfield.evload.ui.components.CameraHudModalSheet
 import com.northfield.evload.ui.components.ServicePanelCapacityCanvas
@@ -66,7 +74,7 @@ import com.northfield.evload.ui.screens.WireAndDropPanel
 import com.northfield.evload.ui.theme.EvLoadTheme
 import com.northfield.evload.ui.viewmodel.EvLoadUiState
 import com.northfield.evload.ui.viewmodel.EvLoadViewModel
-import kotlinx.coroutines.launch
+import java.io.File
 
 @Composable
 fun EvLoadApp(viewModel: EvLoadViewModel) {
@@ -118,40 +126,39 @@ fun EvLoadApp(viewModel: EvLoadViewModel) {
 fun EvLoadWorkbenchScreen(
     state: EvLoadUiState,
     onCycleServiceRating: () -> Unit,
-    onSelectServiceRating: (com.northfield.evload.domain.model.ServiceRating) -> Unit,
+    onSelectServiceRating: (ServiceRating) -> Unit,
     onSelectMode: (WorkbenchMode) -> Unit,
-    onUpdateSurvey: ((com.northfield.evload.domain.model.PanelSurveyInput) -> com.northfield.evload.domain.model.PanelSurveyInput) -> Unit,
-    onSetCalcMethod: (com.northfield.evload.domain.model.CalcMethod) -> Unit,
-    onSetEvseAmperage: (com.northfield.evload.domain.model.EvseAmperage) -> Unit,
-    onSetConductorMaterial: (com.northfield.evload.domain.model.ConductorMaterial) -> Unit,
-    onSetWiringMethod: (com.northfield.evload.domain.model.WiringMethod) -> Unit,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+    onSetCalcMethod: (CalcMethod) -> Unit,
+    onSetEvseAmperage: (EvseAmperage) -> Unit,
+    onSetConductorMaterial: (ConductorMaterial) -> Unit,
+    onSetWiringMethod: (WiringMethod) -> Unit,
     onToggleEvems: () -> Unit,
     onSaveSurvey: () -> Unit,
     onNewSurvey: () -> Unit,
-    onLoadSurvey: (com.northfield.evload.domain.model.PanelSurveyInput) -> Unit,
+    onLoadSurvey: (PanelSurveyInput) -> Unit,
     onDeleteSurvey: (String) -> Unit,
     onSetCameraHudOpen: (Boolean) -> Unit,
-    onRunAiScan: (android.graphics.Bitmap?) -> Unit,
+    onRunAiScan: (Bitmap?) -> Unit,
     onSetShowPaywall: (Boolean) -> Unit,
     onSetShowSettings: (Boolean) -> Unit,
     onSetShowSavedSurveys: (Boolean) -> Unit,
     onSetShowExport: (Boolean) -> Unit,
-    onGeneratePdf: (String, (java.io.File) -> Unit) -> Unit,
+    onGeneratePdf: (String, (File) -> Unit) -> Unit,
     onBuildCsv: () -> String,
     onBuildPermitText: () -> String,
     onImportJson: (String) -> Unit,
-    onSetThemeMode: (com.northfield.evload.data.prefs.ThemeMode) -> Unit,
+    onSetThemeMode: (ThemeMode) -> Unit,
     onSetDynamicColor: (Boolean) -> Unit,
     onSetDebugProPreview: (Boolean) -> Unit,
-    onPurchaseSku: (android.app.Activity, com.northfield.evload.data.billing.BillingSku) -> Unit,
+    onPurchaseSku: (Activity, BillingSku) -> Unit,
     onRestorePurchases: () -> Unit,
-    onSignInGoogle: (android.app.Activity) -> Unit,
+    onSignInGoogle: (Activity) -> Unit,
     onSignOut: () -> Unit,
     onCloudSync: () -> Unit,
     onClearSnackbar: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
     var localToastMessage by remember { mutableStateOf<String?>(null) }
 
     val activeBanner = state.snackbarMessage
@@ -167,7 +174,6 @@ fun EvLoadWorkbenchScreen(
         }
     }
 
-    val scrollState = rememberScrollState()
     val pdfBrandTitle = "${stringResource(R.string.app_name)} — ${stringResource(R.string.app_subtitle)}"
 
     Scaffold(
@@ -192,71 +198,155 @@ fun EvLoadWorkbenchScreen(
                 onOpenPaywall = { onSetShowPaywall(true) },
                 onOpenSettings = { onSetShowSettings(true) },
             )
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                ServicePanelCapacityCanvas(
-                    survey = state.currentSurvey,
-                    loadResult = state.loadResult,
-                    onSelectServiceRating = onSelectServiceRating,
-                    onToggleRange = {
-                        onUpdateSurvey { it.copy(hasElectricRange = !it.hasElectricRange) }
-                    },
-                    onToggleDryer = {
-                        onUpdateSurvey { it.copy(hasElectricDryer = !it.hasElectricDryer) }
-                    },
-                    onToggleWaterHeater = {
-                        onUpdateSurvey { it.copy(hasWaterHeater = !it.hasWaterHeater) }
-                    },
-                    onToggleEvems = onToggleEvems,
-                )
-
-                WorkbenchModeSwitcher(
-                    activeMode = state.mode,
-                    onSelectMode = onSelectMode,
-                )
-
-                when (state.mode) {
-                    WorkbenchMode.LOAD_CALC -> LoadCalcPanel(
-                        survey = state.currentSurvey,
-                        loadResult = state.loadResult,
-                        onUpdateSurvey = onUpdateSurvey,
-                        onSetCalcMethod = onSetCalcMethod,
-                        onSetEvseAmperage = onSetEvseAmperage,
-                        onToggleEvems = onToggleEvems,
-                        onSaveSurvey = onSaveSurvey,
-                        onNewSurvey = onNewSurvey,
-                    )
-                    WorkbenchMode.WIRE_DROP -> WireAndDropPanel(
-                        survey = state.currentSurvey,
-                        wireResult = state.wireResult,
-                        onSetEvseAmperage = onSetEvseAmperage,
-                        onSetConductorMaterial = onSetConductorMaterial,
-                        onSetWiringMethod = onSetWiringMethod,
-                        onUpdateSurvey = onUpdateSurvey,
-                    )
-                    WorkbenchMode.EV_BID -> EvBidPanel(
-                        survey = state.currentSurvey,
-                        bidResult = state.bidResult,
-                        isProUnlocked = state.isProUnlocked,
-                        onUpdateSurvey = onUpdateSurvey,
-                        onOpenExport = { onSetShowExport(true) },
-                        onSyncSurvey = onCloudSync,
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-            }
+            WorkbenchScrollBody(
+                state = state,
+                onSelectServiceRating = onSelectServiceRating,
+                onSelectMode = onSelectMode,
+                onUpdateSurvey = onUpdateSurvey,
+                onSetCalcMethod = onSetCalcMethod,
+                onSetEvseAmperage = onSetEvseAmperage,
+                onSetConductorMaterial = onSetConductorMaterial,
+                onSetWiringMethod = onSetWiringMethod,
+                onToggleEvems = onToggleEvems,
+                onSaveSurvey = onSaveSurvey,
+                onNewSurvey = onNewSurvey,
+                onOpenExport = { onSetShowExport(true) },
+                onCloudSync = onCloudSync,
+            )
         }
     }
 
+    EvLoadModalHost(
+        state = state,
+        pdfBrandTitle = pdfBrandTitle,
+        onSetCameraHudOpen = onSetCameraHudOpen,
+        onRunAiScan = onRunAiScan,
+        onSetShowPaywall = onSetShowPaywall,
+        onPurchaseSku = onPurchaseSku,
+        onRestorePurchases = onRestorePurchases,
+        onSetShowSettings = onSetShowSettings,
+        onSetThemeMode = onSetThemeMode,
+        onSetDynamicColor = onSetDynamicColor,
+        onSetDebugProPreview = onSetDebugProPreview,
+        onSignInGoogle = onSignInGoogle,
+        onSignOut = onSignOut,
+        onSetShowSavedSurveys = onSetShowSavedSurveys,
+        onLoadSurvey = onLoadSurvey,
+        onDeleteSurvey = onDeleteSurvey,
+        onNewSurvey = onNewSurvey,
+        onSetShowExport = onSetShowExport,
+        onBuildPermitText = onBuildPermitText,
+        onBuildCsv = onBuildCsv,
+        onGeneratePdf = onGeneratePdf,
+        onImportJson = onImportJson,
+        onShowLocalToast = { localToastMessage = it },
+    )
+}
+
+@Composable
+private fun WorkbenchScrollBody(
+    state: EvLoadUiState,
+    onSelectServiceRating: (ServiceRating) -> Unit,
+    onSelectMode: (WorkbenchMode) -> Unit,
+    onUpdateSurvey: ((PanelSurveyInput) -> PanelSurveyInput) -> Unit,
+    onSetCalcMethod: (CalcMethod) -> Unit,
+    onSetEvseAmperage: (EvseAmperage) -> Unit,
+    onSetConductorMaterial: (ConductorMaterial) -> Unit,
+    onSetWiringMethod: (WiringMethod) -> Unit,
+    onToggleEvems: () -> Unit,
+    onSaveSurvey: () -> Unit,
+    onNewSurvey: () -> Unit,
+    onOpenExport: () -> Unit,
+    onCloudSync: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        ServicePanelCapacityCanvas(
+            survey = state.currentSurvey,
+            loadResult = state.loadResult,
+            onSelectServiceRating = onSelectServiceRating,
+            onToggleRange = {
+                onUpdateSurvey { it.copy(hasElectricRange = !it.hasElectricRange) }
+            },
+            onToggleDryer = {
+                onUpdateSurvey { it.copy(hasElectricDryer = !it.hasElectricDryer) }
+            },
+            onToggleWaterHeater = {
+                onUpdateSurvey { it.copy(hasWaterHeater = !it.hasWaterHeater) }
+            },
+            onToggleEvems = onToggleEvems,
+        )
+
+        WorkbenchModeSwitcher(
+            activeMode = state.mode,
+            onSelectMode = onSelectMode,
+        )
+
+        when (state.mode) {
+            WorkbenchMode.LOAD_CALC -> LoadCalcPanel(
+                survey = state.currentSurvey,
+                loadResult = state.loadResult,
+                onUpdateSurvey = onUpdateSurvey,
+                onSetCalcMethod = onSetCalcMethod,
+                onSetEvseAmperage = onSetEvseAmperage,
+                onToggleEvems = onToggleEvems,
+                onSaveSurvey = onSaveSurvey,
+                onNewSurvey = onNewSurvey,
+            )
+            WorkbenchMode.WIRE_DROP -> WireAndDropPanel(
+                survey = state.currentSurvey,
+                wireResult = state.wireResult,
+                onSetEvseAmperage = onSetEvseAmperage,
+                onSetConductorMaterial = onSetConductorMaterial,
+                onSetWiringMethod = onSetWiringMethod,
+                onUpdateSurvey = onUpdateSurvey,
+            )
+            WorkbenchMode.EV_BID -> EvBidPanel(
+                survey = state.currentSurvey,
+                bidResult = state.bidResult,
+                isProUnlocked = state.isProUnlocked,
+                onUpdateSurvey = onUpdateSurvey,
+                onOpenExport = onOpenExport,
+                onSyncSurvey = onCloudSync,
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun EvLoadModalHost(
+    state: EvLoadUiState,
+    pdfBrandTitle: String,
+    onSetCameraHudOpen: (Boolean) -> Unit,
+    onRunAiScan: (Bitmap?) -> Unit,
+    onSetShowPaywall: (Boolean) -> Unit,
+    onPurchaseSku: (Activity, BillingSku) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onSetShowSettings: (Boolean) -> Unit,
+    onSetThemeMode: (ThemeMode) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSetDebugProPreview: (Boolean) -> Unit,
+    onSignInGoogle: (Activity) -> Unit,
+    onSignOut: () -> Unit,
+    onSetShowSavedSurveys: (Boolean) -> Unit,
+    onLoadSurvey: (PanelSurveyInput) -> Unit,
+    onDeleteSurvey: (String) -> Unit,
+    onNewSurvey: () -> Unit,
+    onSetShowExport: (Boolean) -> Unit,
+    onBuildPermitText: () -> String,
+    onBuildCsv: () -> String,
+    onGeneratePdf: (String, (File) -> Unit) -> Unit,
+    onImportJson: (String) -> Unit,
+    onShowLocalToast: (String) -> Unit,
+) {
     if (state.isCameraHudOpen) {
         CameraHudModalSheet(
             isAnalyzing = state.isAiAnalyzing,
@@ -304,13 +394,9 @@ fun EvLoadWorkbenchScreen(
             permitSummaryText = onBuildPermitText(),
             csvText = onBuildCsv(),
             onDismiss = { onSetShowExport(false) },
-            onGeneratePdf = { onFileReady ->
-                onGeneratePdf(pdfBrandTitle, onFileReady)
-            },
+            onGeneratePdf = { onFileReady -> onGeneratePdf(pdfBrandTitle, onFileReady) },
             onImportJson = onImportJson,
-            onShowMessage = { msg ->
-                scope.launch { localToastMessage = msg }
-            },
+            onShowMessage = onShowLocalToast,
         )
     }
 }

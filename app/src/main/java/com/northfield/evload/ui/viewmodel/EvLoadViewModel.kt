@@ -114,23 +114,23 @@ class EvLoadViewModel @JvmOverloads constructor(
             Triple(mode, survey, flags)
         },
         combine(savedSurveysFlow, prefsFlow, billingFlow, syncFlow) { saved, prefs, billing, sync ->
-            Quadruple(saved.map { it.toDomain() }, prefs, billing, sync)
+            CombinedSources(saved.map { it.toDomain() }, prefs, billing, sync)
         },
-    ) { (mode, survey, flags), (savedList, prefs, billing, sync) ->
+    ) { (mode, survey, flags), sources ->
         val load = NecLoadCalculator.calculate(survey)
         val wire = WireAndVoltageDropCalculator.calculate(survey)
         val bid = EvBidEstimator.calculate(survey, load, wire)
-        val isPro = billing.hasPlayEntitlement || prefs.debugProPreview
+        val isPro = sources.billing.hasPlayEntitlement || sources.prefs.debugProPreview
         EvLoadUiState(
             mode = mode,
             currentSurvey = survey,
             loadResult = load,
             wireResult = wire,
             bidResult = bid,
-            savedSurveys = savedList,
-            preferences = prefs,
-            billingState = billing,
-            cloudSyncState = sync,
+            savedSurveys = sources.savedList,
+            preferences = sources.prefs,
+            billingState = sources.billing,
+            cloudSyncState = sources.sync,
             isProUnlocked = isPro,
             isCameraHudOpen = flags.isCameraHudOpen,
             isAiAnalyzing = flags.isAiAnalyzing,
@@ -465,11 +465,11 @@ class EvLoadViewModel @JvmOverloads constructor(
         syncRepo?.clearStatusMessage()
     }
 
-    private data class Quadruple<A, B, C, D>(
-        val first: A,
-        val second: B,
-        val third: C,
-        val fourth: D,
+    private data class CombinedSources(
+        val savedList: List<PanelSurveyInput>,
+        val prefs: EvLoadPreferences,
+        val billing: BillingUiState,
+        val sync: CloudSyncState,
     )
 
     companion object {

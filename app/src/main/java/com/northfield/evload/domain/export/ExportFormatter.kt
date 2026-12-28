@@ -17,6 +17,8 @@ import java.util.Locale
 
 object ExportFormatter {
     private const val MAX_IMPORT_JSON_BYTES = 256 * 1024
+    private val FORMULA_PREFIX_CHARS = setOf('=', '+', '-', '@', '\t', '\r')
+    private val CSV_QUOTE_CHARS = setOf(',', '"', '\n', '\r')
     private val json = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
@@ -25,12 +27,10 @@ object ExportFormatter {
 
     fun sanitizeCsvCell(raw: String): String {
         val trimmedStart = raw.trimStart()
-        val needsPrefix = trimmedStart.firstOrNull()?.let { ch ->
-            ch == '=' || ch == '+' || ch == '-' || ch == '@' || ch == '\t' || ch == '\r'
-        } ?: false
+        val needsPrefix = trimmedStart.firstOrNull()?.let { it in FORMULA_PREFIX_CHARS } ?: false
         val safe = if (needsPrefix) "'$raw" else raw
         val escaped = safe.replace("\"", "\"\"")
-        return if (escaped.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) {
+        return if (escaped.any { it in CSV_QUOTE_CHARS }) {
             "\"$escaped\""
         } else {
             escaped
