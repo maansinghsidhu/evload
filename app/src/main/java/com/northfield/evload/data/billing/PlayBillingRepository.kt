@@ -103,7 +103,10 @@ class PlayBillingRepository(context: Context) {
     }
 
     fun refreshPurchases() {
-        if (!billingClient.isReady) return
+        if (!billingClient.isReady) {
+            connectAndRefresh()
+            return
+        }
         val accumulated = mutableListOf<Purchase>()
 
         val subsParams = QueryPurchasesParams.newBuilder()
@@ -227,6 +230,11 @@ class PlayBillingRepository(context: Context) {
             it.copy(
                 hasPlayEntitlement = entitled,
                 hasPendingPurchase = pending,
+                statusMessage = if (pending && !entitled) {
+                    "Purchase pending approval in Google Play"
+                } else {
+                    it.statusMessage
+                },
             )
         }
     }
@@ -236,7 +244,13 @@ class PlayBillingRepository(context: Context) {
             .setPurchaseToken(purchase.purchaseToken)
             .build()
         scope.launch {
-            billingClient.acknowledgePurchase(params) { /* state already updated */ }
+            billingClient.acknowledgePurchase(params) { result ->
+                if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                    _state.update {
+                        it.copy(statusMessage = "Play purchase acknowledgement pending retry")
+                    }
+                }
+            }
         }
     }
 

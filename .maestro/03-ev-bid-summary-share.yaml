@@ -1,0 +1,42 @@
+appId: com.northfield.evload
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "workbench_mode_switcher"
+
+# Open Settings -> enable Dark mode + Pro Preview -> close Settings
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "sheet_settings"
+- tapOn:
+    id: "btn_theme_dark"
+- tapOn:
+    id: "switch_pro_preview"
+- takeScreenshot: "03-dark-settings-pro"
+- tapOn:
+    id: "btn_close_settings"
+
+# Switch to EV Bid workbench and test quote matrix + export packet
+- tapOn:
+    id: "tab_ev_bid"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 28%"
+- tapOn:
+    id: "btn_labor_plus"
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 22%"
+- assertVisible:
+    id: "txt_bid_total"
+- takeScreenshot: "03-dark-ev-bid"
+- tapOn:
+    id: "btn_export_packet"
+- assertVisible:
+    id: "sheet_export"
+- tapOn:
+    id: "btn_share_csv"
+- tapOn:
+    id: "btn_close_export"

@@ -146,13 +146,30 @@ object ExportFormatter {
         }
         return runCatching {
             val decoded = json.decodeFromString<PanelSurveyInput>(rawJson)
+            val safeId = decoded.id
+                .replace(Regex("[^A-Za-z0-9_-]"), "")
+                .take(48)
+                .ifBlank { "imported-survey" }
             decoded.copy(
+                id = safeId,
                 projectName = decoded.projectName.take(120),
                 address = decoded.address.take(200),
                 notes = decoded.notes.take(2000),
                 homeSqFt = decoded.homeSqFt.coerceIn(0, 25_000),
                 smallApplianceCircuits = decoded.smallApplianceCircuits.coerceIn(0, 10),
+                electricRangeVa = decoded.electricRangeVa.coerceIn(0, 25_000),
+                electricDryerVa = decoded.electricDryerVa.coerceIn(0, 15_000),
+                waterHeaterVa = decoded.waterHeaterVa.coerceIn(0, 15_000),
+                poolSpaVa = decoded.poolSpaVa.coerceIn(0, 25_000),
+                customApplianceVa = decoded.customApplianceVa.coerceIn(0, 40_000),
+                hvacCoolingVa = decoded.hvacCoolingVa.coerceIn(0, 50_000),
+                electricHeatVa = decoded.electricHeatVa.coerceIn(0, 50_000),
+                historicalPeakKw = decoded.historicalPeakKw.coerceIn(0.0, 250.0),
                 oneWayRunFeet = decoded.oneWayRunFeet.coerceIn(1, 500),
+                laborHours = decoded.laborHours.coerceIn(0.5, 40.0),
+                hourlyLaborRate = decoded.hourlyLaborRate.coerceIn(25.0, 450.0),
+                permitFee = decoded.permitFee.coerceIn(0.0, 2500.0),
+                materialMarkupPercent = decoded.materialMarkupPercent.coerceIn(0.0, 100.0),
             )
         }
     }

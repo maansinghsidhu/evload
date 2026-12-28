@@ -1,0 +1,35 @@
+appId: com.northfield.evload
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "workbench_mode_switcher"
+- tapOn:
+    id: "tab_wire_drop"
+- assertVisible:
+    id: "btn_wire_evse_48"
+
+# Switch to 80A EVSE + Aluminum + EMT and verify conductor sizing
+- tapOn:
+    id: "btn_wire_evse_80"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 28%"
+- tapOn:
+    id: "btn_mat_aluminum"
+- tapOn:
+    id: "btn_method_emt"
+- tapOn:
+    id: "btn_run_plus"
+- tapOn:
+    id: "btn_run_plus"
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 24%"
+- assertVisible:
+    id: "txt_selected_awg"
+- assertVisible:
+    id: "txt_vdrop_summary"
+- assertVisible:
+    id: "badge_vd_status"
+- takeScreenshot: "02-wire-voltage-drop"

@@ -51,10 +51,11 @@ class EvBidEstimatorAndExportTest {
         val oversized = "{ \"projectName\": \"" + "A".repeat(270_000) + "\" }"
         assertTrue(ExportFormatter.fromSurveyJson(oversized).isFailure)
 
-        val roundTrip = ExportFormatter.toSurveyJson(PanelSurveyInput(projectName = "Test Oak"))
+        val roundTrip = ExportFormatter.toSurveyJson(PanelSurveyInput(id = "../../evil/doc", projectName = "Test Oak"))
         val decoded = ExportFormatter.fromSurveyJson(roundTrip)
         assertTrue(decoded.isSuccess)
         assertEquals("Test Oak", decoded.getOrThrow().projectName)
+        assertEquals("evildoc", decoded.getOrThrow().id)
     }
 
     @Test
