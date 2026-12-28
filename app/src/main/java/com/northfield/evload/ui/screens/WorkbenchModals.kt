@@ -3,6 +3,7 @@ package com.northfield.evload.ui.screens
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,7 +79,7 @@ fun PaywallModalSheet(
     onPurchaseSku: (Activity, BillingSku) -> Unit,
     onRestorePurchases: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -362,7 +363,7 @@ private fun SettingsCloudSection(
     onSignInGoogle: (Activity) -> Unit,
     onSignOut: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     Text(
         text = stringResource(R.string.settings_cloud_section),
         style = MaterialTheme.typography.labelMedium,
