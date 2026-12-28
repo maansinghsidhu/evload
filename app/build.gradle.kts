@@ -140,11 +140,19 @@ spotless {
     kotlin {
         target("src/**/*.kt")
         targetExclude("build/**")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_code_style" to "android_studio",
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+            ),
+        )
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf("ktlint_code_style" to "android_studio"),
+        )
     }
 }
 
