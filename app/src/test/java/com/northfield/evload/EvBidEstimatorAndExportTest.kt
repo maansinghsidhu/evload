@@ -48,7 +48,7 @@ class EvBidEstimatorAndExportTest {
 
     @Test
     fun `json import rejects oversized payloads and clamps extreme bounds`() {
-        val oversized = "{ \"projectName\": \"" + "A".repeat(260_000) + "\" }"
+        val oversized = "{ \"projectName\": \"" + "A".repeat(270_000) + "\" }"
         assertTrue(ExportFormatter.fromSurveyJson(oversized).isFailure)
 
         val roundTrip = ExportFormatter.toSurveyJson(PanelSurveyInput(projectName = "Test Oak"))

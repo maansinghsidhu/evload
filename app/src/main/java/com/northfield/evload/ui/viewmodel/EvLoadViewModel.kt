@@ -70,7 +70,7 @@ data class EvLoadUiState(
     }
 }
 
-class EvLoadViewModel @JvmOverloads constructor(
+class EvLoadViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
 

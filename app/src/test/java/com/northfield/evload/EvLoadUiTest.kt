@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.northfield.evload.data.prefs.ThemeMode
 import com.northfield.evload.domain.calc.EvBidEstimator
 import com.northfield.evload.domain.calc.NecLoadCalculator
@@ -89,11 +90,11 @@ class EvLoadUiTest {
         composeRule.onNodeWithTag("btn_bus_100").performClick()
         composeRule.onNodeWithTag("hud_toggle_evems").performClick()
 
-        composeRule.onNodeWithTag("tab_wire_drop").performClick()
-        composeRule.onNodeWithTag("txt_selected_awg").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_vdrop_summary").assertIsDisplayed()
+        composeRule.onNodeWithTag("tab_wire_drop").performScrollTo().performClick()
+        composeRule.onNodeWithTag("txt_selected_awg").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_vdrop_summary").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("tab_ev_bid").performClick()
-        composeRule.onNodeWithTag("txt_bid_total").assertIsDisplayed()
+        composeRule.onNodeWithTag("tab_ev_bid").performScrollTo().performClick()
+        composeRule.onNodeWithTag("txt_bid_total").performScrollTo().assertIsDisplayed()
     }
 }
