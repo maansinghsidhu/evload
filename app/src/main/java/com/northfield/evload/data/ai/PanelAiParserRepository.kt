@@ -36,8 +36,8 @@ data class ParsedPanelExtraction(
 class PanelAiParserRepository(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun analyzePanelOrBillImage(bitmap: Bitmap?): ParsedPanelExtraction =
-        withContext(Dispatchers.IO) {
+    suspend fun analyzePanelOrBillImage(bitmap: Bitmap?): ParsedPanelExtraction {
+        return withContext(Dispatchers.IO) {
             val firebaseReady = runCatching {
                 FirebaseApp.getApps(context).isNotEmpty()
             }.getOrDefault(false)
@@ -89,9 +89,10 @@ class PanelAiParserRepository(private val context: Context) {
                 deterministicPreviewFallback(hadImage = true)
             }
         }
+    }
 
-    fun deterministicPreviewFallback(hadImage: Boolean = false): ParsedPanelExtraction =
-        ParsedPanelExtraction(
+    fun deterministicPreviewFallback(hadImage: Boolean = false): ParsedPanelExtraction {
+        return ParsedPanelExtraction(
             mainBreakerAmps = 150,
             hasElectricRange = true,
             hasElectricDryer = true,
@@ -106,4 +107,5 @@ class PanelAiParserRepository(private val context: Context) {
             },
             isOfflinePreview = true,
         )
+    }
 }
